@@ -34,6 +34,67 @@ const helpArticles = [
   { id: "compte-securite", category: "Cybersécurité", device: "Téléphone / Ordinateur", issue: "Compte suspect ou piraté", title: "Je pense que mon compte a été compromis", summary: "Sécuriser le compte depuis un appareil fiable et vérifier les accès.", time: "Urgent", steps: ["Depuis un appareil de confiance, changez immédiatement le mot de passe du compte concerné.", "Activez la validation en deux étapes si elle est disponible.", "Déconnectez les sessions et appareils inconnus dans les paramètres de sécurité.", "Vérifiez l’adresse e-mail et le numéro de récupération associés au compte.", "Si vous avez perdu l’accès ou constaté une fraude, contactez le fournisseur du service et notre équipe pour être accompagné."] }
 ];
 
+const heroVideos = [
+  {
+    src: "/hero_baniere/Laptop_disassembling_and_reassembling_0ade55cf.mp4",
+    title: "Informatique & matériel",
+    description: "Des technologies conçues avec précision."
+  },
+  {
+    src: "/hero_baniere/bouclier_24mo.mp4",
+    title: "Cybersécurité",
+    description: "Protéger les systèmes et les données."
+  },
+  {
+    src: "/hero_baniere/dreamina-2026-12-31-6212-Create%20a%20premium%2C%20ultra-realistic%203D%20cin.mp4",
+    title: "Téléphonie & mobilité",
+    description: "Des usages mobiles au cœur du quotidien."
+  }
+];
+
+function HeroShowcase() {
+  const [activeVideo, setActiveVideo] = useState(0);
+  const currentVideo = heroVideos[activeVideo];
+
+  const showNextVideo = () => {
+    setActiveVideo(index => (index + 1) % heroVideos.length);
+  };
+
+  return <div className="hero-showcase" aria-label="Animations des expertises XPointFusion">
+    <div className="hero-video-frame">
+      <video
+        key={currentVideo.src}
+        className="hero-video"
+        src={currentVideo.src}
+        autoPlay
+        muted
+        playsInline
+        preload="metadata"
+        onEnded={showNextVideo}
+        onError={showNextVideo}
+        aria-label={currentVideo.title}
+      />
+      <div className="hero-video-shade" />
+      <div className="hero-video-label">
+        <span>EXPERTISE XPOINTFUSION</span>
+        <strong>{currentVideo.title}</strong>
+        <p>{currentVideo.description}</p>
+      </div>
+      <div className="hero-video-controls" aria-label="Choisir une animation">
+        {heroVideos.map((video, index) => <button
+          key={video.src}
+          type="button"
+          className={activeVideo === index ? "hero-video-dot active" : "hero-video-dot"}
+          onClick={() => setActiveVideo(index)}
+          aria-label={`Afficher : ${video.title}`}
+          aria-pressed={activeVideo === index}
+        />)}
+      </div>
+      <span className="hero-video-count">0{activeVideo + 1} / 03</span>
+    </div>
+  </div>;
+}
+
 function Brand() {
   return <a className="brand" href="#accueil" aria-label="XPointFusion, accueil">
     <span className="brand-mark">X</span><span className="brand-name">PointFusion<span>.org</span></span>
@@ -72,14 +133,7 @@ function App() {
             </div>
             <div className="hero-note"><span className="note-line" /> Des idées concrètes. Des solutions utiles. Un impact durable.</div>
           </div>
-          <div className="hero-visual" aria-label="Illustration abstraite de connexions technologiques">
-            <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-            <div className="visual-globe"><Globe2 strokeWidth={0.8} /></div>
-            <div className="visual-cross">X</div>
-            <div className="visual-caption"><span>01 / 04</span><b>Connecter les idées<br />aux possibilités.</b></div>
-            <div className="visual-chip chip-one"><ShieldCheck size={17} /> Sécurité</div>
-            <div className="visual-chip chip-two"><Network size={17} /> Connexion</div>
-          </div>
+          <HeroShowcase />
         </div>
         <div className="container hero-bottom"><span>Basés en Côte d’Ivoire</span><span className="bottom-line" /><span>Ouverts sur le monde</span></div>
       </section>
