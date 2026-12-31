@@ -78,3 +78,16 @@
   .nav{top:calc(100% + 1px);left:-18px;right:-18px;padding:12px 18px 18px}
 }
 .menu-toggle:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+
+/* Logo principal : agrandissement visible sur tous les écrans */
+.header{height:100px}
+.brand-logo{height:70px!important;max-width:340px!important}
+@media(max-width:850px){
+  .header{height:92px}
+  .brand-logo{height:64px!important;max-width:310px!important}
+}
+@media(max-width:650px){
+  .header{height:82px}
+  .brand-logo{height:56px!important;max-width:270px!important}
+}
