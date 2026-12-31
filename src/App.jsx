@@ -129,8 +129,8 @@ function App() {
     <header className="header">
       <div className="container nav-wrap">
         <Brand />
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
+        <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
+        <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"}>
           {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Parlons de votre projet <ArrowUpRight size={16} /></a>
         </nav>

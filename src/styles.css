@@ -59,3 +59,22 @@
 /* Logo d'en-tête légèrement agrandi */
 .brand-logo{height:52px;max-width:250px}
 @media(max-width:650px){.brand-logo{height:44px;max-width:210px}}
+
+/* Navigation responsive : tablette et mobile */
+@media(max-width:850px){
+  .header{height:76px}
+  .nav-wrap{position:relative}
+  .brand-logo{height:48px;max-width:235px}
+  .menu-toggle{display:grid;place-items:center;width:42px;height:42px;padding:8px;border:1px solid #dedbd2;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer}
+  .menu-toggle svg{width:22px;height:22px}
+  .nav{display:none;position:absolute;top:calc(100% + 1px);left:-20px;right:-20px;padding:14px 20px 20px;background:#f7f7f5;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(23,25,28,.09);align-items:stretch;gap:0;flex-direction:column}
+  .nav.nav-open{display:flex}
+  .nav>a:not(.nav-contact){padding:14px 2px;border-bottom:1px solid #e8e6df;font-size:13px}
+  .nav-contact{margin-top:14px;justify-content:center;min-height:44px}
+}
+@media(max-width:650px){
+  .header{height:70px}
+  .brand-logo{height:44px;max-width:210px}
+  .nav{top:calc(100% + 1px);left:-18px;right:-18px;padding:12px 18px 18px}
+}
+.menu-toggle:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
