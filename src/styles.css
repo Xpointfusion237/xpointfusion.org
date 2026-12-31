@@ -246,3 +246,10 @@ img,video,svg{max-width:100%}
  .nav-dropdown-open .nav-dropdown-menu{display:grid}
 }
 @media(prefers-reduced-motion:reduce){.nav-chevron{transition:none}}
+
+
+/* Grille des six domaines d'expertise */
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));border:0;gap:14px}
+.service-card,.service-card:first-child,.service-card:nth-child(3),.service-card:nth-child(n+3){border:1px solid #d9d8d1;min-height:245px}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-grid{grid-template-columns:minmax(0,1fr);gap:10px}.service-card,.service-card:first-child,.service-card:nth-child(3),.service-card:nth-child(n+3){border:1px solid #d9d8d1;min-height:0}}

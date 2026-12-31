@@ -2,14 +2,16 @@ import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Code2, Network,
   Zap, Smartphone, Globe2, Mail, MapPin, Search, LifeBuoy, BookOpen,
-  Wifi, Monitor, ChevronRight, ChevronDown, Send, CheckCircle2
+  Wifi, Monitor, Wrench, GraduationCap, ChevronRight, ChevronDown, Send, CheckCircle2
 } from "lucide-react";
 
 const services = [
-  { icon: Code2, number: "01", title: "Développement numérique", text: "Conception de sites web, applications mobiles et logiciels adaptés aux besoins de votre activité." },
-  { icon: ShieldCheck, number: "02", title: "Cybersécurité", text: "Accompagnement en sécurité informatique, protection des systèmes et bonnes pratiques numériques." },
-  { icon: Network, number: "03", title: "Réseaux & télécommunications", text: "Installation, configuration et maintenance d'infrastructures réseau et télécoms." },
-  { icon: Zap, number: "04", title: "Énergie & solutions techniques", text: "Solutions autour de l'électricité du bâtiment et des énergies renouvelables." }
+  { id: "expertise-developpement", icon: Code2, number: "01", title: "Développement informatique", text: "Création de sites web, applications mobiles et logiciels métiers adaptés aux besoins des entreprises." },
+  { id: "expertise-cybersecurite", icon: ShieldCheck, number: "02", title: "Cybersécurité", text: "Audit, protection des données, sécurisation des systèmes et accompagnement aux bonnes pratiques." },
+  { id: "expertise-reseaux", icon: Network, number: "03", title: "Réseaux & Télécommunications", text: "Conception, installation et maintenance de réseaux informatiques, infrastructures et solutions télécoms." },
+  { id: "expertise-energie", icon: Zap, number: "04", title: "Énergie & Électricité", text: "Installations électriques de bâtiment, solutions solaires photovoltaïques et systèmes d'alimentation de secours." },
+  { id: "expertise-maintenance", icon: Wrench, number: "05", title: "Maintenance & Assistance informatique", text: "Diagnostic, entretien et réparation des équipements, installation de logiciels et assistance technique." },
+  { id: "expertise-formation", icon: GraduationCap, number: "06", title: "Formation & Conseil numérique", text: "Formation aux outils informatiques, sensibilisation à la cybersécurité et accompagnement à la transformation numérique." }
 ];
 
 const solutions = [
@@ -137,7 +139,7 @@ function App() {
               Expertises <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="expertises-submenu">
-              {services.map((service, index) => <a key={service.number} href={["#expertise-developpement","#expertise-cybersecurite","#expertise-reseaux","#expertise-energie"][index]} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
+              {services.map(service => <a key={service.number} href={`#${service.id}`} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
             </div>
           </div>
           {nav.slice(1).map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
@@ -174,7 +176,7 @@ function App() {
       <section className="services section-pad" id="expertises">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">02 — NOS EXPERTISES</p><h2>Des compétences<br /><em>qui se complètent.</em></h2></div><p>Un accompagnement transversal pour vos enjeux numériques et techniques.</p></div>
-          <div className="service-grid">{services.map(({ icon: Icon, number, title, text }) => <article id={["expertise-developpement","expertise-cybersecurite","expertise-reseaux","expertise-energie"][Number(number) - 1]} className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
+          <div className="service-grid">{services.map(({ id, icon: Icon, number, title, text }) => <article id={id} className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
         </div>
       </section>
 
