@@ -17,9 +17,18 @@ const services = [
 const expertiseDetails = {
   "expertise-developpement": {
     slug: "developpement-informatique",
-    intro: "Nous concevons des sites web, applications mobiles et logiciels métiers adaptés aux objectifs et aux réalités de votre organisation.",
-    offers: ["Sites web institutionnels et plateformes professionnelles", "Applications web et mobiles", "Logiciels métiers et outils de gestion", "Maintenance, évolution et amélioration des applications"],
-    outcome: "Des outils numériques utiles, accessibles et conçus pour accompagner durablement votre activité."
+    intro: "Nous analysons vos besoins pour concevoir et développer des sites web, applications mobiles et logiciels métiers adaptés à votre organisation. De la première idée à la mise en service, nous privilégions des solutions fiables, accessibles et simples à utiliser.",
+    offers: ["Sites web institutionnels, vitrines et plateformes interactives", "Applications web de gestion, réservation et mise en relation", "Applications mobiles Android, iOS et Progressive Web Apps (PWA)", "Logiciels métiers pour le commerce, les écoles et les organisations", "Bases de données, authentification, API et intégrations", "Maintenance corrective, évolutive et optimisation"],
+    sections: [
+      { title: "Développement de sites web", description: "Construire une présence en ligne professionnelle et offrir à vos visiteurs une expérience claire sur ordinateur comme sur téléphone.", items: ["Sites web institutionnels et professionnels", "Sites vitrines et plateformes interactives", "Boutiques en ligne et solutions e-commerce", "Refonte et modernisation de sites existants"] },
+      { title: "Développement d’applications web", description: "Créer des outils accessibles depuis un navigateur pour organiser, suivre et simplifier les opérations de votre activité.", items: ["Applications de gestion d’activité", "Plateformes de réservation et de mise en relation", "Espaces clients, membres et tableaux de bord", "Applications métier adaptées à vos processus"] },
+      { title: "Développement d’applications mobiles", description: "Mettre vos services à portée de main grâce à des applications pensées pour les usages mobiles.", items: ["Applications Android et iOS", "Applications multiplateformes", "Applications connectées à des bases de données", "Applications web progressives (PWA), installables sur téléphone"] },
+      { title: "Développement de logiciels métiers", description: "Adapter le numérique aux réalités de votre organisation avec des outils dédiés à vos opérations quotidiennes.", items: ["Gestion commerciale et suivi des ventes", "Gestion scolaire et administrative", "Gestion des stocks et des clients", "Automatisation de tâches et de processus"] },
+      { title: "Bases de données et intégration", description: "Structurer les données et connecter les différents services nécessaires au fonctionnement de votre solution.", items: ["Conception et organisation de bases de données", "Authentification et gestion des utilisateurs", "Connexion à des API et services externes", "Synchronisation et sauvegarde des données"] },
+      { title: "Maintenance et évolution", description: "Faire vivre votre solution après son lancement et l’adapter à l’évolution de vos besoins.", items: ["Correction des anomalies", "Amélioration des performances", "Ajout de nouvelles fonctionnalités", "Mises à jour et suivi technique"] }
+    ],
+    approach: ["Comprendre vos besoins et vos objectifs", "Étudier la solution et définir son fonctionnement", "Développer, tester et améliorer", "Mettre en service et accompagner la prise en main", "Assurer le suivi et la maintenance"],
+    outcome: "Des solutions numériques conçues pour simplifier votre travail, améliorer votre organisation, renforcer votre présence en ligne et accompagner le développement de votre activité."
   },
   "expertise-cybersecurite": {
     slug: "cybersecurite",
@@ -321,10 +330,19 @@ function ExpertisePage({ service }) {
         <div className="container">
           <p className="section-kicker">CE QUE NOUS PROPOSONS</p>
           <h2>Un accompagnement<br /><em>adapté à vos besoins.</em></h2>
-          <div className="expertise-offer-grid">
+          {detail.sections ? <div className="expertise-service-sections">
+            {detail.sections.map((section, index) => <article className="expertise-service-block" key={section.title}>
+              <div className="expertise-service-heading"><span>0{index + 1}</span><div><h3>{section.title}</h3><p>{section.description}</p></div></div>
+              <ul>{section.items.map(item => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul>
+            </article>)}
+          </div> : <div className="expertise-offer-grid">
             {detail.offers.map((offer, index) => <div className="expertise-offer-item" key={offer}><span>0{index + 1}</span><p>{offer}</p><ArrowUpRight size={17} /></div>)}
-          </div>
-          <div className="expertise-outcome"><p className="section-kicker">NOTRE OBJECTIF</p><h3>{detail.outcome}</h3></div>
+          </div>}
+          {detail.approach && <div className="expertise-approach">
+            <p className="section-kicker">NOTRE MÉTHODE</p><h2>De votre idée<br /><em>à une solution concrète.</em></h2>
+            <div className="expertise-approach-grid">{detail.approach.map((step, index) => <div key={step}><span>0{index + 1}</span><p>{step}</p></div>)}</div>
+          </div>}
+          <div className="expertise-outcome"><p className="section-kicker">LE RÉSULTAT ATTENDU</p><h3>{detail.outcome}</h3></div>
           <div style={{marginTop:36}}><a className="btn btn-gold" href="/#contact">Parlons de votre projet <ArrowUpRight size={17} /></a></div>
         </div>
       </section>
