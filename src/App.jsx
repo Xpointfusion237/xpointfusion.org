@@ -41,7 +41,10 @@ function Brand() {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);\n  const [helpQuery, setHelpQuery] = useState("");\n  const [helpCategory, setHelpCategory] = useState("Tous");\n  const [selectedGuide, setSelectedGuide] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [helpQuery, setHelpQuery] = useState("");
+  const [helpCategory, setHelpCategory] = useState("Tous");
+  const [selectedGuide, setSelectedGuide] = useState(null);
   const closeMenu = () => setMenuOpen(false);
   const nav = [["Expertises", "#expertises"], ["Solutions", "#solutions"], ["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
