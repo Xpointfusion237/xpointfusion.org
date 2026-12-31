@@ -119,7 +119,7 @@ function Brand() {
   </a>;
 }
 
-function App() {
+function HomeApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertiseOpen, setExpertiseOpen] = useState(false);
   const [helpQuery, setHelpQuery] = useState("");
@@ -252,7 +252,7 @@ function App() {
 }
 
 function App() {
-  const currentPath = window.location.pathname.replace(/\\/$/, "");
+  const currentPath = window.location.pathname.replace(/\/$/, "");
   const currentExpertise = services.find(service => currentPath === `/expertises/${expertiseDetails[service.id]?.slug}`);
   return currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />;
 }
