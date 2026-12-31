@@ -15,7 +15,8 @@ const services = [
 const solutions = [
   { name: "XPoint Go", tag: "Services numériques", text: "Un écosystème de services conçu pour simplifier les usages du quotidien.", icon: Smartphone, tone: "gold" },
   { name: "XPoint Secure", tag: "Sécurité numérique", text: "Une approche dédiée à la protection et à la confiance dans le monde numérique.", icon: ShieldCheck, tone: "blue" },
-  { name: "XPoint Energy", tag: "Énergie durable", text: "Des pistes technologiques pour des installations plus efficaces et responsables.", icon: Zap, tone: "green" }
+  { name: "XPoint Energy", tag: "Énergie durable", text: "Des pistes technologiques pour des installations plus efficaces et responsables.", icon: Zap, tone: "green" },
+  { name: "Lhou AI", tag: "Intelligence artificielle", text: "Un assistant intelligent pour les conversations, la rédaction, la traduction, la recherche et l’automatisation, avec relais vers un opérateur humain lorsque nécessaire.", icon: Globe2, tone: "violet" }
 ];
 
 const projects = [
