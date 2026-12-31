@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "XPointFusion.org",
+  "short_name": "XPointFusion",
+  "description": "Technologie, innovation et impact.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#f7f7f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
