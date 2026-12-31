@@ -1,7 +1,8 @@
 import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Code2, Network,
-  Zap, GraduationCap, Smartphone, Globe2, ChevronDown, Mail, MapPin
+  Zap, Smartphone, Globe2, Mail, MapPin, Search, LifeBuoy, BookOpen,
+  Wifi, Monitor, ChevronRight, Send, CheckCircle2
 } from "lucide-react";
 
 const services = [
@@ -23,6 +24,15 @@ const projects = [
   { name: "BricHub", category: "Mise en relation", text: "Un projet de marché numérique pour découvrir les artisans et leurs services à Bouaké." }
 ];
 
+
+const helpArticles = [
+  { id: "iphone-reseau", category: "Téléphonie", device: "iPhone", issue: "Problème de réseau mobile", title: "Mon iPhone ne capte plus le réseau", summary: "Vérifier le mode Avion, la couverture, la carte SIM et les réglages opérateur.", time: "5 à 10 min", steps: ["Vérifiez que le mode Avion est désactivé, puis activez-le pendant 10 secondes avant de le désactiver.", "Redémarrez l’iPhone et vérifiez si le nom de votre opérateur apparaît.", "Retirez puis remettez la carte SIM si votre modèle en possède une. Vérifiez aussi la SIM dans un autre téléphone si possible.", "Ouvrez Réglages > Général > Informations et attendez quelques secondes pour voir si une mise à jour des réglages opérateur est proposée.", "Si le problème continue, contactez votre opérateur pour vérifier la ligne, la SIM et la couverture réseau."] },
+  { id: "android-wifi", category: "Téléphonie", device: "Android", issue: "Wi-Fi ne fonctionne pas", title: "Mon téléphone Android ne se connecte pas au Wi-Fi", summary: "Contrôler le réseau, oublier le point d’accès et refaire la connexion.", time: "5 min", steps: ["Vérifiez que le Wi-Fi est activé et que le mode Avion est désactivé.", "Redémarrez le téléphone et la box ou le routeur Wi-Fi.", "Dans les paramètres Wi-Fi, sélectionnez le réseau puis choisissez Oublier. Reconnectez-vous avec le mot de passe.", "Testez un autre réseau Wi-Fi pour savoir si le problème vient du téléphone ou du routeur.", "Si aucun réseau ne fonctionne, demandez un diagnostic technique avant toute réinitialisation."] },
+  { id: "pc-lent", category: "Informatique", device: "Ordinateur Windows", issue: "Ordinateur lent", title: "Mon ordinateur Windows est devenu lent", summary: "Identifier les applications qui ralentissent le démarrage et vérifier l’espace disque.", time: "10 min", steps: ["Redémarrez l’ordinateur et fermez les applications inutilisées.", "Ouvrez le Gestionnaire des tâches avec Ctrl + Maj + Échap et repérez les applications qui consomment beaucoup de ressources.", "Vérifiez l’espace libre du disque dans Explorateur de fichiers > Ce PC.", "Désinstallez uniquement les logiciels que vous reconnaissez et n’utilisez plus.", "Si les lenteurs persistent, faites réaliser un diagnostic avant de supprimer des fichiers système."] },
+  { id: "wifi-maison", category: "Réseaux", device: "Routeur / Box", issue: "Connexion Internet absente", title: "Je n’ai plus de connexion Internet", summary: "Distinguer une panne opérateur d’un problème de routeur ou de configuration.", time: "5 à 10 min", steps: ["Vérifiez les voyants du routeur et assurez-vous que les câbles sont correctement branchés.", "Éteignez le routeur pendant 30 secondes, puis rallumez-le.", "Testez la connexion avec un autre appareil.", "Si tous les appareils sont touchés, contactez votre fournisseur d’accès pour vérifier une éventuelle panne.", "Ne réinitialisez pas le routeur aux paramètres d’usine sans avoir les identifiants de configuration."] },
+  { id: "compte-securite", category: "Cybersécurité", device: "Téléphone / Ordinateur", issue: "Compte suspect ou piraté", title: "Je pense que mon compte a été compromis", summary: "Sécuriser le compte depuis un appareil fiable et vérifier les accès.", time: "Urgent", steps: ["Depuis un appareil de confiance, changez immédiatement le mot de passe du compte concerné.", "Activez la validation en deux étapes si elle est disponible.", "Déconnectez les sessions et appareils inconnus dans les paramètres de sécurité.", "Vérifiez l’adresse e-mail et le numéro de récupération associés au compte.", "Si vous avez perdu l’accès ou constaté une fraude, contactez le fournisseur du service et notre équipe pour être accompagné."] }
+];
+
 function Brand() {
   return <a className="brand" href="#accueil" aria-label="XPointFusion, accueil">
     <span className="brand-mark">X</span><span className="brand-name">PointFusion<span>.org</span></span>
@@ -30,9 +40,9 @@ function Brand() {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const [helpQuery, setHelpQuery] = useState("");\n  const [helpCategory, setHelpCategory] = useState("Tous");\n  const [selectedGuide, setSelectedGuide] = useState(null);
   const closeMenu = () => setMenuOpen(false);
-  const nav = [["Expertises", "#expertises"], ["Solutions", "#solutions"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
+  const nav = [["Expertises", "#expertises"], ["Solutions", "#solutions"], ["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
     <header className="header">
       <div className="container nav-wrap">
@@ -91,19 +101,54 @@ function App() {
         </div>
       </section>
 
+
+      <section className="help section-pad" id="assistance">
+        <div className="container">
+          <div className="section-heading"><div><p className="section-kicker">04 — CENTRE D’ASSISTANCE</p><h2>Un problème ?<br /><em>Commençons par le résoudre.</em></h2></div><p>Recherchez votre appareil et votre problème. Consultez un guide étape par étape ou demandez l’aide de notre équipe.</p></div>
+          <div className="help-search">
+            <Search size={20} />
+            <input value={helpQuery} onChange={e => setHelpQuery(e.target.value)} placeholder="Ex. : iPhone sans réseau, Wi-Fi, ordinateur lent…" aria-label="Rechercher un problème" />
+          </div>
+          <div className="help-categories">
+            {["Tous", "Téléphonie", "Informatique", "Réseaux", "Cybersécurité"].map(category => <button key={category} className={helpCategory === category ? "help-filter active" : "help-filter"} onClick={() => setHelpCategory(category)}>{category}</button>)}
+          </div>
+          {selectedGuide ? <article className="guide-detail">
+            <button className="guide-back" onClick={() => setSelectedGuide(null)}>← Retour aux solutions</button>
+            <p className="solution-tag">{selectedGuide.category} · {selectedGuide.device}</p>
+            <h3>{selectedGuide.title}</h3><p className="guide-summary">{selectedGuide.summary}</p>
+            <p className="guide-time">Durée indicative : {selectedGuide.time}</p>
+            <ol>{selectedGuide.steps.map((step, index) => <li key={index}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
+            <div className="guide-warning">Les menus peuvent varier selon le modèle et la version du système. Ne communiquez jamais votre code de déverrouillage, mot de passe ou code bancaire.</div>
+            <a className="btn btn-dark" href={`mailto:xpointfusion.lhd@gmail.com?subject=${encodeURIComponent("Besoin d’assistance : " + selectedGuide.title)}&body=${encodeURIComponent("Bonjour XPointFusion,\\nJ’ai suivi votre guide mais le problème persiste. Merci de me contacter.")}`}>Le problème persiste ? Contacter un technicien <ArrowUpRight size={16} /></a>
+          </article> : <div className="help-grid">
+            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).map(article => <button className="help-card" key={article.id} onClick={() => setSelectedGuide(article)}>
+              <span className="help-card-icon">{article.category === "Téléphonie" ? <Smartphone /> : article.category === "Informatique" ? <Monitor /> : article.category === "Réseaux" ? <Wifi /> : <ShieldCheck />}</span>
+              <span className="help-card-meta">{article.category} · {article.device}</span>
+              <strong>{article.title}</strong><span className="help-card-summary">{article.summary}</span>
+              <span className="help-card-link">Consulter le guide <ChevronRight size={16} /></span>
+            </button>)}
+            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).length === 0 && <p className="help-empty">Aucun guide ne correspond à votre recherche. Décrivez-nous votre problème : notre équipe vous orientera.</p>}
+          </div>}
+          <div className="support-panel">
+            <div className="support-icon"><LifeBuoy size={28} /></div><div><p className="solution-tag">ASSISTANCE PERSONNALISÉE</p><h3>Vous ne trouvez pas votre solution ?</h3><p>Expliquez votre problème, votre appareil et ce que vous avez déjà essayé. Nous étudierons votre demande et vous indiquerons la suite à donner.</p></div>
+            <a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Demande%20d%E2%80%99assistance%20technique">Demander de l’aide <Send size={16} /></a>
+          </div>
+        </div>
+      </section>
+
       <section className="projects section-pad" id="realisations">
         <div className="container">
-          <div className="section-heading"><div><p className="section-kicker">04 — PROJETS</p><h2>Des idées en<br /><em>construction.</em></h2></div><p>Quelques initiatives de notre univers. Chaque projet évolue selon ses objectifs et son calendrier.</p></div>
+          <div className="section-heading"><div><p className="section-kicker">05 — PROJETS</p><h2>Des idées en<br /><em>construction.</em></h2></div><p>Quelques initiatives de notre univers. Chaque projet évolue selon ses objectifs et son calendrier.</p></div>
           <div className="project-list">{projects.map((project, i) => <article className="project-row" key={project.name}><span className="project-index">0{i + 1}</span><div><p>{project.category}</p><h3>{project.name}</h3></div><p className="project-description">{project.text}</p><span className="project-arrow"><ArrowUpRight /></span></article>)}</div>
         </div>
       </section>
 
       <section className="about section-pad" id="apropos">
-        <div className="container about-grid"><div><p className="section-kicker">05 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p><div className="about-values"><span>Écoute</span><span>Rigueur</span><span>Créativité</span><span>Engagement</span></div></div></div>
+        <div className="container about-grid"><div><p className="section-kicker">06 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p><div className="about-values"><span>Écoute</span><span>Rigueur</span><span>Créativité</span><span>Engagement</span></div></div></div>
       </section>
 
       <section className="contact section-pad" id="contact">
-        <div className="container contact-panel"><div><p className="section-kicker">06 — CONTACT</p><h2>Un projet en tête ?<br /><em>Construisons-le.</em></h2><p>Parlez-nous de votre besoin. Nous vous répondrons pour étudier la meilleure manière d'avancer.</p></div><div className="contact-actions"><a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Projet%20XPointFusion">Nous contacter <ArrowUpRight size={18} /></a><a className="contact-email" href="mailto:xpointfusion.lhd@gmail.com"><Mail size={17} /> xpointfusion.lhd@gmail.com</a><span className="contact-location"><MapPin size={17} /> Côte d’Ivoire</span></div></div>
+        <div className="container contact-panel"><div><p className="section-kicker">07 — CONTACT</p><h2>Un projet en tête ?<br /><em>Construisons-le.</em></h2><p>Parlez-nous de votre besoin. Nous vous répondrons pour étudier la meilleure manière d'avancer.</p></div><div className="contact-actions"><a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Projet%20XPointFusion">Nous contacter <ArrowUpRight size={18} /></a><a className="contact-email" href="mailto:xpointfusion.lhd@gmail.com"><Mail size={17} /> xpointfusion.lhd@gmail.com</a><span className="contact-location"><MapPin size={17} /> Côte d’Ivoire</span></div></div>
       </section>
     </main>
 
