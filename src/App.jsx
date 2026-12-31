@@ -112,8 +112,8 @@ function ProjectVideoCard({ project, index, onPlay }) {
 }
 
 function Brand() {
-  return <a className="brand" href="#accueil" aria-label="XPointFusion, accueil">
-    <span className="brand-mark">X</span><span className="brand-name">PointFusion<span>.org</span></span>
+  return <a className="brand" href="#accueil" aria-label="XPointFusion.org, accueil">
+    <img className="brand-logo" src="/Logo%20Xpointfusion.org%20et%20slogan%20technologique.png" alt="XPointFusion.org — Technologie, innovation et impact" />
   </a>;
 }
 

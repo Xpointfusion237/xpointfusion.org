@@ -49,3 +49,9 @@
 .project-video-modal-content>p:last-child{font-size:12px;line-height:1.6;color:#777;margin:14px 0 0}
 @media(max-width:850px){.project-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.project-video-grid{grid-template-columns:1fr}.project-video-preview{height:220px}.project-video-info>span{min-height:0}.project-video-modal{padding:12px}.project-video-modal-content{padding:22px 15px}}
+
+
+/* Logo officiel dans l'en-tête */
+.brand{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
+.brand-logo{display:block;width:auto;height:48px;max-width:230px;object-fit:contain;object-position:left center}
+@media(max-width:650px){.brand-logo{height:41px;max-width:195px}}
