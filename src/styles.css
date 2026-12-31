@@ -253,3 +253,24 @@ img,video,svg{max-width:100%}
 .service-card,.service-card:first-child,.service-card:nth-child(3),.service-card:nth-child(n+3){border:1px solid #d9d8d1;min-height:245px}
 @media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.service-grid{grid-template-columns:minmax(0,1fr);gap:10px}.service-card,.service-card:first-child,.service-card:nth-child(3),.service-card:nth-child(n+3){border:1px solid #d9d8d1;min-height:0}}
+
+
+/* Pages individuelles des expertises */
+.expertise-hero{background:#f3f3f0;padding-top:54px;padding-bottom:74px}
+.expertise-detail-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:50px}
+.expertise-detail-grid h1{font-size:clamp(38px,5vw,66px);line-height:1.08;letter-spacing:-2px;max-width:760px;margin:18px 0}
+.expertise-intro{font-size:16px;line-height:1.85;color:var(--muted);max-width:650px;margin:0 0 28px}
+.expertise-detail-icon{height:300px;display:grid;place-items:center;position:relative;background:#fff;border:1px solid #e8e5dd;color:var(--gold)}
+.expertise-detail-icon span{position:absolute;right:24px;bottom:12px;font-size:70px;font-weight:700;color:#f0eee8}
+.expertise-offer h2{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:14px 0 35px}
+.expertise-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid #ddd}
+.expertise-offer-item{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid #ddd}
+.expertise-offer-item>span{font-size:11px;color:var(--gold)}
+.expertise-offer-item p{font-size:14px;line-height:1.6;margin:0}
+.expertise-offer-item svg{color:var(--gold)}
+.expertise-outcome{margin-top:45px;padding:30px;background:#f3f3f0;border-left:3px solid var(--gold)}
+.expertise-outcome h3{font-size:clamp(20px,2.5vw,28px);line-height:1.4;max-width:780px;margin:12px 0 0}
+.expertise-back{display:inline-flex;color:#8b6b34;font-size:12px;font-weight:700;margin-bottom:36px}
+.service-title-link{color:inherit}
+.service-title-link:hover{color:var(--gold)}
+@media(max-width:700px){.expertise-detail-grid{grid-template-columns:1fr;gap:28px}.expertise-detail-icon{height:180px}.expertise-offer-grid{grid-template-columns:1fr}.expertise-hero{padding-top:35px;padding-bottom:45px}.expertise-back{margin-bottom:24px}.expertise-detail-grid h1{letter-spacing:-1px}}

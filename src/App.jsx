@@ -251,4 +251,10 @@ function App() {
   </div>;
 }
 
+function App() {
+  const currentPath = window.location.pathname.replace(/\\/$/, "");
+  const currentExpertise = services.find(service => currentPath === `/expertises/${expertiseDetails[service.id]?.slug}`);
+  return currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />;
+}
+
 export default App;
