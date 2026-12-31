@@ -20,9 +20,9 @@ const solutions = [
 ];
 
 const projects = [
-  { name: "WELI", category: "Application de gestion", text: "Une application mobile-first pour aider les petits professionnels à gérer leur activité." },
-  { name: "IVOIREPARK", category: "Mobilité & stationnement", text: "Une plateforme pour localiser et gérer des espaces de stationnement à Bouaké." },
-  { name: "BricHub", category: "Mise en relation", text: "Un projet de marché numérique pour découvrir les artisans et leurs services à Bouaké." }
+  { name: "WELI", category: "Application de gestion", text: "Une application mobile-first pour aider les petits professionnels à gérer leur activité.", video: "/hero_baniere/Laptop_disassembling_and_reassem%E2%80%A6_0ade55cf.mp4" },
+  { name: "IVOIREPARK", category: "Mobilité & stationnement", text: "Une plateforme pour localiser et gérer des espaces de stationnement à Bouaké.", video: "/hero_baniere/bouclier_24mo.mp4" },
+  { name: "BricHub", category: "Mise en relation", text: "Un projet de marché numérique pour découvrir les artisans et leurs services à Bouaké.", video: "/hero_baniere/dreamina-2026-12-31-6212-Create%20a%20premium%2C%20ultra-realistic%203D%20cin.mp4" }
 ];
 
 
@@ -95,6 +95,22 @@ function HeroShowcase() {
   </div>;
 }
 
+function ProjectVideoCard({ project, index, onPlay }) {
+  return <article className="project-video-card">
+    <button type="button" className="project-video-preview" onClick={() => onPlay(project)} aria-label={`Lire la vidéo du projet ${project.name}`}>
+      <video src={project.video} muted loop autoPlay playsInline preload="metadata" />
+      <span className="project-play"><span>▶</span></span>
+      <span className="project-video-number">0{index + 1}</span>
+    </button>
+    <div className="project-video-info">
+      <p>{project.category}</p>
+      <h3>{project.name}</h3>
+      <span>{project.text}</span>
+      <button type="button" className="project-watch" onClick={() => onPlay(project)}>Voir la vidéo <ArrowUpRight size={15} /></button>
+    </div>
+  </article>;
+}
+
 function Brand() {
   return <a className="brand" href="#accueil" aria-label="XPointFusion, accueil">
     <span className="brand-mark">X</span><span className="brand-name">PointFusion<span>.org</span></span>
@@ -106,6 +122,7 @@ function App() {
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
   const [selectedGuide, setSelectedGuide] = useState(null);
+  const [activeProjectVideo, setActiveProjectVideo] = useState(null);
   const closeMenu = () => setMenuOpen(false);
   const nav = [["Expertises", "#expertises"], ["Solutions", "#solutions"], ["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
@@ -197,7 +214,16 @@ function App() {
       <section className="projects section-pad" id="realisations">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">05 — PROJETS</p><h2>Des idées en<br /><em>construction.</em></h2></div><p>Quelques initiatives de notre univers. Chaque projet évolue selon ses objectifs et son calendrier.</p></div>
-          <div className="project-list">{projects.map((project, i) => <article className="project-row" key={project.name}><span className="project-index">0{i + 1}</span><div><p>{project.category}</p><h3>{project.name}</h3></div><p className="project-description">{project.text}</p><span className="project-arrow"><ArrowUpRight /></span></article>)}</div>
+          <div className="project-video-grid">{projects.map((project, i) => <ProjectVideoCard key={project.name} project={project} index={i} onPlay={setActiveProjectVideo} />)}</div>
+          {activeProjectVideo && <div className="project-video-modal" role="dialog" aria-modal="true" aria-label={`Vidéo du projet ${activeProjectVideo.name}`} onClick={() => setActiveProjectVideo(null)}>
+            <div className="project-video-modal-content" onClick={event => event.stopPropagation()}>
+              <button type="button" className="project-video-close" onClick={() => setActiveProjectVideo(null)} aria-label="Fermer la vidéo">×</button>
+              <p className="solution-tag">{activeProjectVideo.category}</p>
+              <h3>{activeProjectVideo.name}</h3>
+              <video src={activeProjectVideo.video} controls autoPlay playsInline />
+              <p>{activeProjectVideo.text}</p>
+            </div>
+          </div>}
         </div>
       </section>
 
