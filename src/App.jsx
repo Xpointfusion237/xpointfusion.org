@@ -36,7 +36,7 @@ const helpArticles = [
 
 const heroVideos = [
   {
-    src: "/hero_baniere/Laptop_disassembling_and_reassembling_0ade55cf.mp4",
+    src: "/hero_baniere/Laptop_disassembling_and_reassem%E2%80%A6_0ade55cf.mp4",
     title: "Informatique & matériel",
     description: "Des technologies conçues avec précision."
   },
