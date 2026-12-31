@@ -14,6 +14,46 @@ const services = [
   { id: "expertise-formation", icon: GraduationCap, number: "06", title: "Formation & Conseil numérique", text: "Formation aux outils informatiques, sensibilisation à la cybersécurité et accompagnement à la transformation numérique." }
 ];
 
+const expertiseDetails = {
+  "expertise-developpement": {
+    slug: "developpement-informatique",
+    intro: "Nous concevons des sites web, applications mobiles et logiciels métiers adaptés aux objectifs et aux réalités de votre organisation.",
+    offers: ["Sites web institutionnels et plateformes professionnelles", "Applications web et mobiles", "Logiciels métiers et outils de gestion", "Maintenance, évolution et amélioration des applications"],
+    outcome: "Des outils numériques utiles, accessibles et conçus pour accompagner durablement votre activité."
+  },
+  "expertise-cybersecurite": {
+    slug: "cybersecurite",
+    intro: "Nous vous accompagnons dans l'identification des risques et la protection de vos appareils, comptes, données et infrastructures numériques.",
+    offers: ["Diagnostic et audit de sécurité", "Sécurisation des ordinateurs et réseaux", "Protection des comptes et des données", "Sensibilisation et bonnes pratiques de cybersécurité"],
+    outcome: "Une meilleure maîtrise des risques et des pratiques plus sûres au quotidien."
+  },
+  "expertise-reseaux": {
+    slug: "reseaux-telecommunications",
+    intro: "Nous étudions, installons et entretenons des infrastructures réseau fiables pour faciliter les échanges et la continuité de vos activités.",
+    offers: ["Installation et configuration de réseaux locaux", "Déploiement Wi-Fi et couverture sans fil", "Configuration de routeurs et équipements réseau", "Diagnostic, optimisation et maintenance réseau"],
+    outcome: "Une infrastructure mieux organisée, stable et adaptée à vos usages."
+  },
+  "expertise-energie": {
+    slug: "energie-electricite",
+    intro: "Nous proposons un accompagnement technique pour les installations électriques de bâtiment et les solutions d'énergie solaire.",
+    offers: ["Installations et rénovations électriques", "Étude des besoins énergétiques", "Solutions solaires photovoltaïques", "Alimentation de secours et maintenance"],
+    outcome: "Des installations pensées pour la sécurité, l'efficacité et la maîtrise de l'énergie."
+  },
+  "expertise-maintenance": {
+    slug: "maintenance-assistance-informatique",
+    intro: "Nous assurons le diagnostic, l'entretien et le dépannage des équipements informatiques et téléphoniques.",
+    offers: ["Diagnostic matériel et logiciel", "Maintenance et optimisation des ordinateurs", "Installation et configuration de logiciels", "Dépannage et assistance aux utilisateurs"],
+    outcome: "Des équipements entretenus, des incidents mieux maîtrisés et moins d'interruptions."
+  },
+  "expertise-formation": {
+    slug: "formation-conseil-numerique",
+    intro: "Nous aidons les particuliers, équipes et organisations à développer leurs compétences et à mieux utiliser les outils numériques.",
+    offers: ["Initiation et perfectionnement informatique", "Formation aux outils bureautiques et numériques", "Sensibilisation à la cybersécurité", "Conseil et accompagnement à la transformation numérique"],
+    outcome: "Des utilisateurs plus autonomes et des compétences adaptées aux besoins réels."
+  }
+};
+
+
 const solutions = [
   { name: "XPoint Go", tag: "Services numériques", text: "Un écosystème de services conçu pour simplifier les usages du quotidien.", icon: Smartphone, tone: "gold" },
   { name: "XPoint Secure", tag: "Sécurité numérique", text: "Une approche dédiée à la protection et à la confiance dans le monde numérique.", icon: ShieldCheck, tone: "blue" },
@@ -114,7 +154,7 @@ function ProjectVideoCard({ project, index, onPlay }) {
 }
 
 function Brand() {
-  return <a className="brand" href="#accueil" aria-label="XPointFusion.org, accueil">
+  return <a className="brand" href="/" aria-label="XPointFusion.org, accueil">
     <img className="brand-logo" src="/Logo%20Xpointfusion.org%20et%20slogan%20technologique.png" alt="XPointFusion.org — Technologie, innovation et impact" />
   </a>;
 }
@@ -139,7 +179,7 @@ function HomeApp() {
               Expertises <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="expertises-submenu">
-              {services.map(service => <a key={service.number} href={`#${service.id}`} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
+              {services.map(service => <a key={service.number} href={`/expertises/${expertiseDetails[service.id].slug}`} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
             </div>
           </div>
           {nav.slice(1).map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
@@ -176,7 +216,7 @@ function HomeApp() {
       <section className="services section-pad" id="expertises">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">02 — NOS EXPERTISES</p><h2>Des compétences<br /><em>qui se complètent.</em></h2></div><p>Un accompagnement transversal pour vos enjeux numériques et techniques.</p></div>
-          <div className="service-grid">{services.map(({ id, icon: Icon, number, title, text }) => <article id={id} className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
+          <div className="service-grid">{services.map(({ id, icon: Icon, number, title, text }) => <article id={id} className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href={`/expertises/${expertiseDetails[id].slug}`} aria-label={`Découvrir ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
         </div>
       </section>
 
@@ -248,6 +288,48 @@ function HomeApp() {
     </main>
 
     <footer className="footer"><div className="container footer-main"><Brand /><p>Technologie, innovation<br />et impact.</p><div className="footer-links">{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}<a href="#contact">Contact</a></div><a className="footer-top" href="#accueil">Retour en haut ↑</a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} XPointFusion.org. Tous droits réservés.</span><span>Conçu avec vision et exigence.</span></div></footer>
+  </div>;
+}
+
+
+function ExpertisePage({ service }) {
+  const detail = expertiseDetails[service.id];
+  const Icon = service.icon;
+  return <div>
+    <header className="header">
+      <div className="container nav-wrap">
+        <Brand />
+        <a className="nav-contact" href="/#contact">Parlons de votre projet <ArrowUpRight size={16} /></a>
+      </div>
+    </header>
+    <main>
+      <section className="expertise-hero">
+        <div className="container">
+          <a className="expertise-back" href="/#expertises">← Retour à toutes les expertises</a>
+          <div className="expertise-detail-grid">
+            <div>
+              <p className="section-kicker">NOS EXPERTISES · {service.number}</p>
+              <h1>{service.title}</h1>
+              <p className="expertise-intro">{detail.intro}</p>
+              <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
+            </div>
+            <div className="expertise-detail-icon"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>
+          </div>
+        </div>
+      </section>
+      <section className="section-pad expertise-offer">
+        <div className="container">
+          <p className="section-kicker">CE QUE NOUS PROPOSONS</p>
+          <h2>Un accompagnement<br /><em>adapté à vos besoins.</em></h2>
+          <div className="expertise-offer-grid">
+            {detail.offers.map((offer, index) => <div className="expertise-offer-item" key={offer}><span>0{index + 1}</span><p>{offer}</p><ArrowUpRight size={17} /></div>)}
+          </div>
+          <div className="expertise-outcome"><p className="section-kicker">NOTRE OBJECTIF</p><h3>{detail.outcome}</h3></div>
+          <div style={{marginTop:36}}><a className="btn btn-gold" href="/#contact">Parlons de votre projet <ArrowUpRight size={17} /></a></div>
+        </div>
+      </section>
+    </main>
+    <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} XPointFusion.org. Tous droits réservés.</span><a href="/">Accueil XPointFusion.org</a></div></footer>
   </div>;
 }
 
