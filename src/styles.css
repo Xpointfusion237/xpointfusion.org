@@ -274,3 +274,23 @@ img,video,svg{max-width:100%}
 .service-title-link{color:inherit}
 .service-title-link:hover{color:var(--gold)}
 @media(max-width:700px){.expertise-detail-grid{grid-template-columns:1fr;gap:28px}.expertise-detail-icon{height:180px}.expertise-offer-grid{grid-template-columns:1fr}.expertise-hero{padding-top:35px;padding-bottom:45px}.expertise-back{margin-bottom:24px}.expertise-detail-grid h1{letter-spacing:-1px}}
+
+
+/* Contenu détaillé — expertise développement informatique */
+.expertise-service-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.expertise-service-block{padding:25px;background:#fff;border:1px solid #e5e2da;min-width:0}
+.expertise-service-heading{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.expertise-service-heading>span,.expertise-approach-grid>div>span{font-size:11px;color:var(--gold);font-weight:700}
+.expertise-service-heading h3{font-size:19px;line-height:1.35;margin:0 0 9px}
+.expertise-service-heading p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.expertise-service-block ul{list-style:none;padding:18px 0 0 46px;margin:0;display:grid;gap:11px}
+.expertise-service-block li{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.6;color:#555}
+.expertise-service-block li svg{flex:0 0 16px;color:var(--gold);margin-top:1px}
+.expertise-approach{margin-top:65px}
+.expertise-approach h2{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-1.5px;margin:12px 0 28px}
+.expertise-approach-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.expertise-approach-grid>div{padding:20px 16px;border-right:1px solid #ddd}
+.expertise-approach-grid>div:first-child{border-left:1px solid #ddd}
+.expertise-approach-grid p{font-size:12px;line-height:1.65;margin:12px 0 0}
+@media(max-width:800px){.expertise-approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expertise-approach-grid>div{border-bottom:1px solid #ddd}.expertise-approach-grid>div:nth-child(odd){border-left:1px solid #ddd}}
+@media(max-width:600px){.expertise-service-sections{grid-template-columns:1fr;gap:11px}.expertise-service-block{padding:20px 17px}.expertise-service-heading h3{font-size:17px}.expertise-service-block ul{padding-left:0}.expertise-approach{margin-top:45px}.expertise-approach-grid{grid-template-columns:1fr}.expertise-approach-grid>div,.expertise-approach-grid>div:first-child{border-left:1px solid #ddd;border-right:1px solid #ddd;padding:16px}.expertise-approach-grid p{margin-top:7px}}
