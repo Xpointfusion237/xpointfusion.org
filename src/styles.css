@@ -55,3 +55,7 @@
 .brand{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
 .brand-logo{display:block;width:auto;height:48px;max-width:230px;object-fit:contain;object-position:left center}
 @media(max-width:650px){.brand-logo{height:41px;max-width:195px}}
+
+/* Logo d'en-tête légèrement agrandi */
+.brand-logo{height:52px;max-width:250px}
+@media(max-width:650px){.brand-logo{height:44px;max-width:210px}}
