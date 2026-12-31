@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Code2, Network,
   Zap, Smartphone, Globe2, Mail, MapPin, Search, LifeBuoy, BookOpen,
-  Wifi, Monitor, ChevronRight, Send, CheckCircle2
+  Wifi, Monitor, ChevronRight, ChevronDown, Send, CheckCircle2
 } from "lucide-react";
 
 const services = [
@@ -119,6 +119,7 @@ function Brand() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expertiseOpen, setExpertiseOpen] = useState(false);
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
   const [selectedGuide, setSelectedGuide] = useState(null);
@@ -131,7 +132,15 @@ function App() {
         <Brand />
         <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
         <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"}>
-          {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          <div className={expertiseOpen ? "nav-dropdown nav-dropdown-open" : "nav-dropdown"}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => setExpertiseOpen(open => !open)}>
+              Expertises <ChevronDown size={15} className="nav-chevron" />
+            </button>
+            <div className="nav-dropdown-menu" id="expertises-submenu">
+              {services.map((service, index) => <a key={service.number} href={["#expertise-developpement","#expertise-cybersecurite","#expertise-reseaux","#expertise-energie"][index]} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
+            </div>
+          </div>
+          {nav.slice(1).map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Parlons de votre projet <ArrowUpRight size={16} /></a>
         </nav>
       </div>
@@ -165,7 +174,7 @@ function App() {
       <section className="services section-pad" id="expertises">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">02 — NOS EXPERTISES</p><h2>Des compétences<br /><em>qui se complètent.</em></h2></div><p>Un accompagnement transversal pour vos enjeux numériques et techniques.</p></div>
-          <div className="service-grid">{services.map(({ icon: Icon, number, title, text }) => <article className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
+          <div className="service-grid">{services.map(({ icon: Icon, number, title, text }) => <article id={["expertise-developpement","expertise-cybersecurite","expertise-reseaux","expertise-energie"][Number(number) - 1]} className="service-card" key={number}><div className="card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}><ArrowUpRight size={18} /></a></article>)}</div>
         </div>
       </section>
 

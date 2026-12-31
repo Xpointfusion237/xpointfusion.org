@@ -226,3 +226,23 @@ img,video,svg{max-width:100%}
   .hero-bottom{font-size:7px}
   .footer-links{grid-template-columns:1fr 1fr;gap:10px}
 }
+
+/* Menu déroulant Expertises */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-dropdown-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#565a5d;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nav-dropdown-trigger:hover,.nav-dropdown-trigger:focus-visible{color:var(--gold)}
+.nav-chevron{transition:transform .2s ease}
+.nav-dropdown-open .nav-chevron{transform:rotate(180deg)}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 16px);left:-18px;z-index:40;min-width:255px;padding:8px;background:#fff;border:1px solid #e7e2d8;box-shadow:0 14px 32px rgba(23,25,28,.12);border-radius:4px}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown-open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{padding:12px 13px;font-size:12px;font-weight:600;color:#565a5d;border-radius:3px;line-height:1.4}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#f5f2eb;color:#8b6b34;outline:none}
+.nav-dropdown-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){
+ .nav-dropdown{display:block;width:100%;border-bottom:1px solid #e8e6df}
+ .nav-dropdown-trigger{width:100%;justify-content:space-between;padding:14px 2px;font-size:14px}
+ .nav-dropdown-menu{position:static;min-width:0;width:100%;padding:0 0 8px 12px;border:0;box-shadow:none;background:transparent;border-radius:0}
+ .nav-dropdown-menu a{display:block;padding:11px 12px;font-size:13px;border-left:2px solid #e3d6bc;border-radius:0}
+ .nav-dropdown-open .nav-dropdown-menu{display:grid}
+}
+@media(prefers-reduced-motion:reduce){.nav-chevron{transition:none}}
