@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import LhoAI from "./LhoAI.jsx";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Code2, Network,
@@ -178,6 +178,8 @@ function Brand() {
 
 function HomeApp() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const menuToggleRef = useRef(null);
   const [expertiseOpen, setExpertiseOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [assistanceOpen, setAssistanceOpen] = useState(false);
@@ -189,6 +191,22 @@ function HomeApp() {
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [activeProjectVideo, setActiveProjectVideo] = useState(null);
   const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); setAboutOpen(false); };
+  useEffect(() => {
+    const handleOutsidePointer = event => {
+      const clickedInsideNav = navRef.current?.contains(event.target);
+      const clickedToggle = menuToggleRef.current?.contains(event.target);
+      if (!clickedInsideNav && !clickedToggle) closeMenu();
+    };
+    const handleEscape = event => {
+      if (event.key === "Escape") closeMenu();
+    };
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
   const toggleDropdown = name => {
     const nextOpen = !({ expertise: expertiseOpen, solutions: solutionsOpen, assistance: assistanceOpen, about: aboutOpen }[name]);
     setExpertiseOpen(name === "expertise" && nextOpen);
@@ -206,8 +224,8 @@ function HomeApp() {
     <header className="header">
       <div className="container nav-wrap">
         <Brand />
-        <button type="button" className="menu-toggle" onClick={toggleMobileMenu} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"} onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
+        <button ref={menuToggleRef} type="button" className="menu-toggle" onClick={toggleMobileMenu} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
+        <nav ref={navRef} id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"}>
           <a className="nav-home" href="/#accueil" onClick={closeMenu}>Accueil</a>
           <div className={expertiseOpen ? "nav-dropdown nav-dropdown-open" : "nav-dropdown"}>
             <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => toggleDropdown("expertise")}>
