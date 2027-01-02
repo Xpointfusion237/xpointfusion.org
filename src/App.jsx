@@ -226,10 +226,10 @@ function HomeApp() {
               À propos <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="about-submenu">
-              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#comment" onClick={closeMenu}>Comment ça marche</a>
-              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#clients" onClick={closeMenu}>Pour qui</a>
-              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#apropos" onClick={closeMenu}>Pourquoi nous</a>
-              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#avis" onClick={closeMenu}>Avis</a>
+              <a href="/comment-ca-marche" onClick={closeMenu}>Comment ça marche</a>
+              <a href="/pour-qui" onClick={closeMenu}>Pour qui</a>
+              <a href="/pourquoi-nous" onClick={closeMenu}>Pourquoi nous</a>
+              <a href="/avis" onClick={closeMenu}>Avis</a>
             </div>
           </div>
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Demander un devis <ArrowUpRight size={16} /></a>
@@ -371,6 +371,76 @@ function ExpertisePage({ service }) {
 }
 
 
+
+const aboutPages = {
+  "/comment-ca-marche": {
+    number: "01", label: "NOTRE FONCTIONNEMENT", title: "Comment ça marche ?", lead: "Un processus clair, de votre besoin à une solution opérationnelle.",
+    intro: "Chaque collaboration commence par l’écoute et la compréhension de votre réalité. Nous avançons par étapes, avec des échanges simples et des décisions expliquées.",
+    steps: [
+      ["Écoute et compréhension", "Vous nous présentez votre besoin, vos objectifs, vos contraintes et le résultat attendu."],
+      ["Analyse et proposition", "Nous étudions le contexte et vous proposons une approche, les moyens nécessaires et les prochaines étapes."],
+      ["Conception et réalisation", "Nous développons ou déployons la solution en privilégiant la qualité, la sécurité et l’utilité."],
+      ["Tests et mise en service", "Nous vérifions le fonctionnement, corrigeons les points nécessaires et préparons la mise en service."],
+      ["Suivi et accompagnement", "Après la livraison, nous pouvons vous accompagner pour la prise en main, la maintenance et les évolutions."]
+    ],
+    closing: "Vous avez un besoin précis ? Présentez-le-nous pour définir ensemble la première étape."
+  },
+  "/pour-qui": {
+    number: "02", label: "NOS PUBLICS", title: "Pour qui travaillons-nous ?", lead: "Des solutions adaptées aux réalités des particuliers et des organisations.",
+    intro: "XPointFusion accompagne celles et ceux qui souhaitent utiliser la technologie pour mieux travailler, communiquer, protéger leurs activités ou développer leurs projets.",
+    groups: [
+      ["Particuliers", "Assistance informatique et téléphonique, conseil, installation, dépannage et accompagnement numérique."],
+      ["Entrepreneurs et commerçants", "Outils de gestion, présence en ligne, automatisation et solutions adaptées aux opérations quotidiennes."],
+      ["Entreprises et professionnels", "Développement, cybersécurité, réseaux, maintenance et accompagnement technique."],
+      ["Écoles et centres de formation", "Solutions numériques, outils de gestion, équipements et formation aux usages informatiques."],
+      ["Associations et organisations", "Outils collaboratifs, plateformes, structuration numérique et accompagnement de projets."]
+    ],
+    closing: "Votre activité ne figure pas dans cette liste ? Décrivez-nous votre contexte : nous étudierons votre besoin."
+  },
+  "/pourquoi-nous": {
+    number: "03", label: "NOS ENGAGEMENTS", title: "Pourquoi choisir XPointFusion ?", lead: "Une approche pragmatique : comprendre avant de proposer, construire avec méthode et accompagner dans la durée.",
+    intro: "Nous considérons qu’une bonne solution ne se limite pas à la technologie utilisée. Elle doit répondre à un besoin réel, être compréhensible, fiable et adaptée aux moyens disponibles.",
+    values: [
+      ["Compréhension du terrain", "Nous prenons en compte vos usages, votre environnement et vos contraintes avant de définir une solution."],
+      ["Compétences complémentaires", "Informatique, développement, cybersécurité, réseaux et énergie : plusieurs domaines techniques peuvent être abordés de manière cohérente."],
+      ["Clarté des échanges", "Nous expliquons les options, les limites et les étapes afin que vous puissiez prendre des décisions éclairées."],
+      ["Sécurité et fiabilité", "La protection des données, la qualité d’exécution et la continuité de service font partie de notre démarche."],
+      ["Accompagnement évolutif", "Nous privilégions des solutions qui peuvent être suivies, entretenues et améliorées selon l’évolution de vos besoins."]
+    ],
+    closing: "Parlons de votre objectif et déterminons une approche adaptée à votre situation."
+  },
+  "/avis": {
+    number: "04", label: "RETOURS D’EXPÉRIENCE", title: "Les avis de nos clients", lead: "La confiance se construit par la qualité du travail et l’expérience vécue.",
+    intro: "Nous accordons de l’importance aux retours des personnes et organisations que nous accompagnons. Ils nous aident à améliorer nos services et à mieux répondre aux besoins.",
+    values: [
+      ["Votre expérience compte", "Après une prestation, vous pouvez nous faire part de votre appréciation, des points utiles et des améliorations souhaitées."],
+      ["Des retours authentiques", "Les témoignages publiés doivent provenir de personnes ayant réellement bénéficié d’un service ou collaboré avec XPointFusion."],
+      ["Une amélioration continue", "Vos remarques nous aident à renforcer notre méthode, notre communication et la qualité de nos interventions."]
+    ],
+    closing: "Vous avez déjà travaillé avec XPointFusion ? Envoyez votre retour à xpointfusion.lhd@gmail.com."
+  }
+};
+
+function AboutInfoPage({ page }) {
+  const data = aboutPages[page];
+  const cards = data.steps || data.groups || data.values;
+  return <div className="about-info-page">
+    <header className="header"><div className="container nav-wrap"><Brand /><nav className="nav about-info-nav"><a className="nav-home" href="/">Accueil</a><a className="nav-contact" href="/#contact">Parler de votre projet <ArrowUpRight size={16}/></a></nav></div></header>
+    <main>
+      <div className="container help-page-breadcrumb"><a href="/">Accueil</a><ChevronRight size={14}/><a href="/">À propos</a><ChevronRight size={14}/><span>{data.title}</span></div>
+      <section className="about-info-hero"><div className="container"><p className="section-kicker">{data.number} — {data.label}</p><h1>{data.title}</h1><p className="about-info-lead">{data.lead}</p></div></section>
+      <section className="section-pad about-info-content"><div className="container">
+        <p className="about-info-intro">{data.intro}</p>
+        <div className="about-info-grid">{cards.map(([title, description], index) => <article className="about-info-card" key={title}><span>{String(index+1).padStart(2,"0")}</span><h2>{title}</h2><p>{description}</p></article>)}</div>
+        {page === "/avis" && <div className="about-info-note"><strong>Transparence</strong><p>Cette page ne présente pas de témoignages fictifs. Les avis seront ajoutés après réception et validation de retours clients réels.</p></div>}
+        <div className="about-info-cta"><div><p className="section-kicker">XPOINTFUSION.ORG</p><h2>Construisons une solution utile.</h2><p>{data.closing}</p></div><a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Contact%20XPointFusion">Nous contacter <ArrowUpRight size={17}/></a></div>
+        <div className="about-info-pagination">{Object.entries(aboutPages).map(([path, item]) => <a className={path===page?"active":""} href={path} key={path}>{item.title}</a>)}</div>
+      </div></section>
+    </main>
+    <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} XPointFusion.org. Tous droits réservés.</span><a href="/">Retour à l’accueil</a></div></footer>
+  </div>;
+}
+
 function HelpCenterPage() {
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
@@ -457,7 +527,7 @@ function App() {
   const currentPath = window.location.pathname.replace(/\/$/, "");
   const currentExpertise = services.find(service => currentPath === `/expertises/${expertiseDetails[service.id]?.slug}`);
   return <>
-    {currentPath === "/centre-aide" ? <HelpCenterPage /> : currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />}
+    {aboutPages[currentPath] ? <AboutInfoPage page={currentPath} /> : currentPath === "/centre-aide" ? <HelpCenterPage /> : currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />}
     <LhoAIFloating />
   </>;
 }
