@@ -294,3 +294,12 @@ img,video,svg{max-width:100%}
 .expertise-approach-grid p{font-size:12px;line-height:1.65;margin:12px 0 0}
 @media(max-width:800px){.expertise-approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expertise-approach-grid>div{border-bottom:1px solid #ddd}.expertise-approach-grid>div:nth-child(odd){border-left:1px solid #ddd}}
 @media(max-width:600px){.expertise-service-sections{grid-template-columns:1fr;gap:11px}.expertise-service-block{padding:20px 17px}.expertise-service-heading h3{font-size:17px}.expertise-service-block ul{padding-left:0}.expertise-approach{margin-top:45px}.expertise-approach-grid{grid-template-columns:1fr}.expertise-approach-grid>div,.expertise-approach-grid>div:first-child{border-left:1px solid #ddd;border-right:1px solid #ddd;padding:16px}.expertise-approach-grid p{margin-top:7px}}
+
+
+/* Visuel hero de l’expertise Développement informatique */
+.expertise-detail-visual{height:300px;min-width:0;display:grid;place-items:center;position:relative;overflow:hidden;background:#fff;border:1px solid #e8e5dd;color:var(--gold)}
+.expertise-detail-visual>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.expertise-detail-visual>span{position:absolute;right:16px;bottom:4px;font-size:58px;font-weight:700;line-height:1;color:rgba(240,238,232,.8);pointer-events:none}
+.expertise-detail-visual.has-development-image{background:#f3f3f0;border-color:#e8e5dd}
+.expertise-detail-visual.has-development-image>span{display:none}
+@media(max-width:700px){.expertise-detail-visual{height:220px}.expertise-detail-visual.has-development-image>img{object-fit:contain}}
