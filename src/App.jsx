@@ -312,7 +312,7 @@ function ExpertisePage({ service }) {
       </div>
     </header>
     <main>
-      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : service.id === "expertise-reseaux" ? "has-network-hero-section" : service.id === "expertise-energie" ? "has-energy-hero-section" : service.id === "expertise-maintenance" ? "has-maintenance-hero-section" : ""}`}>
+      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : service.id === "expertise-reseaux" ? "has-network-hero-section" : service.id === "expertise-energie" ? "has-energy-hero-section" : service.id === "expertise-maintenance" ? "has-maintenance-hero-section" : service.id === "expertise-formation" ? "has-formation-hero-section" : ""}`}>
         {service.id === "expertise-cybersecurite" && <div className="expertise-cyber-overlay" aria-hidden="true" />}
         <div className="container">
           <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
@@ -321,7 +321,7 @@ function ExpertisePage({ service }) {
               <p className="expertise-intro">{detail.intro}</p>
               <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
             </div>
-            {service.id !== "expertise-developpement" && service.id !== "expertise-cybersecurite" && service.id !== "expertise-energie" && service.id !== "expertise-maintenance" && <div className="expertise-detail-visual" role="img"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>}
+            {service.id !== "expertise-developpement" && service.id !== "expertise-cybersecurite" && service.id !== "expertise-energie" && service.id !== "expertise-maintenance" && service.id !== "expertise-formation" && <div className="expertise-detail-visual" role="img"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>}
           </div>
         </div>
       </section>
