@@ -215,7 +215,7 @@ function HomeApp() {
               Assistance <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu assistance-submenu" id="assistance-submenu">
-              <a className="assistance-nav-item" href="#assistance" onClick={() => openHelpCategory("Tous")}><span className="assistance-nav-icon"><BookOpen size={18} /></span><span><strong>Centre d’aide</strong><small>Guides, catégories et solutions pratiques</small></span><ArrowUpRight size={14} /></a>
+              <a className="assistance-nav-item" href="/centre-aide" onClick={closeMenu}><span className="assistance-nav-icon"><BookOpen size={18} /></span><span><strong>Centre d’aide</strong><small>Guides, catégories et solutions pratiques</small></span><ArrowUpRight size={14} /></a>
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setSupportModalOpen(true); }}><span className="assistance-nav-icon"><LifeBuoy size={18} /></span><span><strong>Contacter le support</strong><small>Coordonnées et contact direct</small></span><ArrowUpRight size={14} /></button>
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lhou AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
@@ -266,52 +266,7 @@ function HomeApp() {
       </section>
 
 
-      <section className="help section-pad" id="assistance">
-        <div className="container">
-          <div className="section-heading"><div><p className="section-kicker">04 — CENTRE D’ASSISTANCE</p><h2>Un problème ?<br /><em>Commençons par le résoudre.</em></h2></div><p>Recherchez votre appareil et votre problème. Consultez un guide étape par étape ou demandez l’aide de notre équipe.</p></div>
-          <div className="help-search">
-            <Search size={20} />
-            <input value={helpQuery} onChange={e => setHelpQuery(e.target.value)} placeholder="Ex. : iPhone sans réseau, Wi-Fi, ordinateur lent…" aria-label="Rechercher un problème" />
-          </div>
-          <div className="help-category-grid">
-            {[
-              { name: "Informatique", description: "Windows, ordinateurs et logiciels", icon: Monitor },
-              { name: "Téléphonie", description: "Android et iPhone", icon: Smartphone },
-              { name: "Réseaux", title: "Réseaux & Internet", description: "Wi-Fi, routeurs et connexions", icon: Wifi },
-              { name: "Cybersécurité", title: "Sécurité", description: "Comptes et bonnes pratiques", icon: ShieldCheck }
-            ].map(({ name, title, description, icon: Icon }) => <button type="button" key={name} className={helpCategory === name ? "help-category-card active" : "help-category-card"} onClick={() => { setHelpCategory(helpCategory === name ? "Tous" : name); setSelectedGuide(null); }}>
-              <span className="help-category-icon"><Icon size={25} /></span>
-              <span className="help-category-copy"><strong>{title || name}</strong><small>{description}</small></span>
-              <ArrowUpRight className="help-category-arrow" size={17} />
-            </button>)}
-          </div>
-          <div className="help-results-heading">
-            <strong>{helpCategory === "Tous" ? "Tous les guides" : `Guides : ${helpCategory === "Réseaux" ? "Réseaux & Internet" : helpCategory === "Cybersécurité" ? "Sécurité" : helpCategory}`}</strong>
-            <button type="button" className="help-all-link" onClick={() => { setHelpCategory("Tous"); setSelectedGuide(null); }}>Afficher tous les sujets</button>
-          </div>
-          {selectedGuide ? <article className="guide-detail">
-            <button className="guide-back" onClick={() => setSelectedGuide(null)}>← Retour aux solutions</button>
-            <p className="solution-tag">{selectedGuide.category} · {selectedGuide.device}</p>
-            <h3>{selectedGuide.title}</h3><p className="guide-summary">{selectedGuide.summary}</p>
-            <p className="guide-time">Durée indicative : {selectedGuide.time}</p>
-            <ol>{selectedGuide.steps.map((step, index) => <li key={index}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
-            <div className="guide-warning">Les menus peuvent varier selon le modèle et la version du système. Ne communiquez jamais votre code de déverrouillage, mot de passe ou code bancaire.</div>
-            <a className="btn btn-dark" href={`mailto:xpointfusion.lhd@gmail.com?subject=${encodeURIComponent("Besoin d’assistance : " + selectedGuide.title)}&body=${encodeURIComponent("Bonjour XPointFusion,\\nJ’ai suivi votre guide mais le problème persiste. Merci de me contacter.")}`}>Le problème persiste ? Contacter un technicien <ArrowUpRight size={16} /></a>
-          </article> : <div className="help-grid">
-            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).map(article => <button className="help-card" key={article.id} onClick={() => setSelectedGuide(article)}>
-              <span className="help-card-icon">{article.category === "Téléphonie" ? <Smartphone /> : article.category === "Informatique" ? <Monitor /> : article.category === "Réseaux" ? <Wifi /> : <ShieldCheck />}</span>
-              <span className="help-card-meta">{article.category} · {article.device}</span>
-              <strong>{article.title}</strong><span className="help-card-summary">{article.summary}</span>
-              <span className="help-card-link">Consulter le guide <ChevronRight size={16} /></span>
-            </button>)}
-            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).length === 0 && <p className="help-empty">Aucun guide ne correspond à votre recherche. Décrivez-nous votre problème : notre équipe vous orientera.</p>}
-          </div>}
-          <div className="support-panel">
-            <div className="support-icon"><LifeBuoy size={28} /></div><div><p className="solution-tag">ASSISTANCE PERSONNALISÉE</p><h3>Vous ne trouvez pas votre solution ?</h3><p>Expliquez votre problème, votre appareil et ce que vous avez déjà essayé. Nous étudierons votre demande et vous indiquerons la suite à donner.</p></div>
-            <a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Demande%20d%E2%80%99assistance%20technique">Demander de l’aide <Send size={16} /></a>
-          </div>
-        </div>
-      </section>
+      
 
       {supportModalOpen && <div className="support-contact-modal" role="dialog" aria-modal="true" aria-labelledby="support-modal-title" onClick={() => setSupportModalOpen(false)}>
         <div className="support-contact-content" onClick={event => event.stopPropagation()}>
@@ -404,6 +359,74 @@ function ExpertisePage({ service }) {
   </div>;
 }
 
+
+function HelpCenterPage() {
+  const [helpQuery, setHelpQuery] = useState("");
+  const [helpCategory, setHelpCategory] = useState("Tous");
+  const [selectedGuide, setSelectedGuide] = useState(null);
+  return <div className="help-page">
+    <header className="header">
+      <div className="container nav-wrap">
+        <Brand />
+        <nav className="nav help-page-nav">
+          <a href="/" className="nav-home">Accueil</a>
+          <a className="nav-contact" href="mailto:xpointfusion.lhd@gmail.com?subject=Demande%20d%E2%80%99assistance">Contacter le support <ArrowUpRight size={16} /></a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div className="container help-page-breadcrumb"><a href="/">Accueil</a><ChevronRight size={14}/><span>Centre d’aide</span></div>
+      <section className="help section-pad help-page-content" id="assistance">
+        <div className="container">
+          <div className="section-heading"><div><p className="section-kicker">CENTRE D’ASSISTANCE</p><h2>Un problème ?<br /><em>Commençons par le résoudre.</em></h2></div><p>Recherchez votre appareil et votre problème. Consultez un guide étape par étape ou demandez l’aide de notre équipe.</p></div>
+          <div className="help-search">
+            <Search size={20} />
+            <input value={helpQuery} onChange={e => setHelpQuery(e.target.value)} placeholder="Ex. : iPhone sans réseau, Wi-Fi, ordinateur lent…" aria-label="Rechercher un problème" />
+          </div>
+          <div className="help-category-grid">
+            {[
+              { name: "Informatique", description: "Windows, ordinateurs et logiciels", icon: Monitor },
+              { name: "Téléphonie", description: "Android et iPhone", icon: Smartphone },
+              { name: "Réseaux", title: "Réseaux & Internet", description: "Wi-Fi, routeurs et connexions", icon: Wifi },
+              { name: "Cybersécurité", title: "Sécurité", description: "Comptes et bonnes pratiques", icon: ShieldCheck }
+            ].map(({ name, title, description, icon: Icon }) => <button type="button" key={name} className={helpCategory === name ? "help-category-card active" : "help-category-card"} onClick={() => { setHelpCategory(helpCategory === name ? "Tous" : name); setSelectedGuide(null); }}>
+              <span className="help-category-icon"><Icon size={25} /></span>
+              <span className="help-category-copy"><strong>{title || name}</strong><small>{description}</small></span>
+              <ArrowUpRight className="help-category-arrow" size={17} />
+            </button>)}
+          </div>
+          <div className="help-results-heading">
+            <strong>{helpCategory === "Tous" ? "Tous les guides" : `Guides : ${helpCategory === "Réseaux" ? "Réseaux & Internet" : helpCategory === "Cybersécurité" ? "Sécurité" : helpCategory}`}</strong>
+            <button type="button" className="help-all-link" onClick={() => { setHelpCategory("Tous"); setSelectedGuide(null); }}>Afficher tous les sujets</button>
+          </div>
+          {selectedGuide ? <article className="guide-detail">
+            <button className="guide-back" onClick={() => setSelectedGuide(null)}>← Retour aux solutions</button>
+            <p className="solution-tag">{selectedGuide.category} · {selectedGuide.device}</p>
+            <h3>{selectedGuide.title}</h3><p className="guide-summary">{selectedGuide.summary}</p>
+            <p className="guide-time">Durée indicative : {selectedGuide.time}</p>
+            <ol>{selectedGuide.steps.map((step, index) => <li key={index}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
+            <div className="guide-warning">Les menus peuvent varier selon le modèle et la version du système. Ne communiquez jamais votre code de déverrouillage, mot de passe ou code bancaire.</div>
+            <a className="btn btn-dark" href={`mailto:xpointfusion.lhd@gmail.com?subject=${encodeURIComponent("Besoin d’assistance : " + selectedGuide.title)}&body=${encodeURIComponent("Bonjour XPointFusion,\\nJ’ai suivi votre guide mais le problème persiste. Merci de me contacter.")}`}>Le problème persiste ? Contacter un technicien <ArrowUpRight size={16} /></a>
+          </article> : <div className="help-grid">
+            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).map(article => <button className="help-card" key={article.id} onClick={() => setSelectedGuide(article)}>
+              <span className="help-card-icon">{article.category === "Téléphonie" ? <Smartphone /> : article.category === "Informatique" ? <Monitor /> : article.category === "Réseaux" ? <Wifi /> : <ShieldCheck />}</span>
+              <span className="help-card-meta">{article.category} · {article.device}</span>
+              <strong>{article.title}</strong><span className="help-card-summary">{article.summary}</span>
+              <span className="help-card-link">Consulter le guide <ChevronRight size={16} /></span>
+            </button>)}
+            {helpArticles.filter(article => (helpCategory === "Tous" || article.category === helpCategory) && (helpQuery.trim() === "" || [article.title, article.device, article.issue, article.summary, article.category].join(" ").toLowerCase().includes(helpQuery.toLowerCase()))).length === 0 && <p className="help-empty">Aucun guide ne correspond à votre recherche. Décrivez-nous votre problème : notre équipe vous orientera.</p>}
+          </div>}
+          <div className="support-panel">
+            <div className="support-icon"><LifeBuoy size={28} /></div><div><p className="solution-tag">ASSISTANCE PERSONNALISÉE</p><h3>Vous ne trouvez pas votre solution ?</h3><p>Expliquez votre problème, votre appareil et ce que vous avez déjà essayé. Nous étudierons votre demande et vous indiquerons la suite à donner.</p></div>
+            <a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Demande%20d%E2%80%99assistance%20technique">Demander de l’aide <Send size={16} /></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} XPointFusion.org. Tous droits réservés.</span><a href="/">Retour à l’accueil</a></div></footer>
+  </div>;
+}
+
 function LhoAIFloating() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -423,7 +446,7 @@ function App() {
   const currentPath = window.location.pathname.replace(/\/$/, "");
   const currentExpertise = services.find(service => currentPath === `/expertises/${expertiseDetails[service.id]?.slug}`);
   return <>
-    {currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />}
+    {currentPath === "/centre-aide" ? <HelpCenterPage /> : currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />}
     <LhoAIFloating />
   </>;
 }
