@@ -1141,3 +1141,33 @@ img,video,svg{max-width:100%}
   .help-category-copy strong{font-size:13px}
   .help-results-heading{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Bulle Lhou AI : reste visible sans masquer la page */
+.lho-ai-bubble{
+  position:fixed;right:24px;bottom:24px;z-index:1100;width:min(350px,calc(100vw - 30px));
+  padding:14px 15px 12px;border:1px solid #e8dfcf;border-radius:17px;
+  background:rgba(255,255,255,.97);box-shadow:0 12px 38px rgba(24,27,31,.17),0 2px 8px rgba(24,27,31,.06);
+  backdrop-filter:blur(12px);animation:lho-bubble-in .35s ease-out;
+}
+.lho-ai-bubble-identity{display:flex;align-items:center;gap:11px}
+.lho-ai-bubble-avatar{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(145deg,#f5efe3,#e9dfcc);color:#98713a;
+}
+.lho-ai-bubble-label{display:grid;gap:4px;min-width:0;flex:1}
+.lho-ai-bubble-label strong{color:#25282b;font:700 14px Manrope,sans-serif}
+.lho-ai-bubble-label small{color:#85817a;font-size:10px;line-height:1.35}
+.lho-ai-bubble-expand{
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #e8e1d5;
+  border-radius:10px;background:#faf8f4;color:#8d6b35;cursor:pointer;transition:background .2s,transform .2s;
+}
+.lho-ai-bubble-expand:hover{background:#f0e8d9;transform:scale(1.05)}
+.lho-ai-bubble>p{margin:10px 0 0 51px;color:#77736d;font-size:11px;line-height:1.45}
+@keyframes lho-bubble-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .lho-ai-bubble{right:14px;bottom:14px;width:min(330px,calc(100vw - 28px));padding:12px 13px 10px}
+  .lho-ai-bubble-avatar{width:37px;height:37px;flex-basis:37px}
+  .lho-ai-bubble>p{margin-left:48px}
+}
+@media(prefers-reduced-motion:reduce){.lho-ai-bubble{animation:none}.lho-ai-bubble-expand{transition:none}}
