@@ -40,7 +40,7 @@ export default function LhoAI({ onClose }) {
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) })
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Impossible de joindre Lho AI.");
+      if (!response.ok) throw new Error(data.error || "Impossible de joindre Lhou AI.");
       setMessages(current => [...current, { role: "assistant", content: data.answer, id: Date.now() + 1 }]);
     } catch (error) {
       setMessages(current => [...current, { role: "assistant", content: error.message || "Une erreur est survenue.", error: true, id: Date.now() + 1 }]);
@@ -91,10 +91,10 @@ export default function LhoAI({ onClose }) {
   return <div className="lho-chat-overlay" role="dialog" aria-modal="true" aria-labelledby="lho-chat-title">
     <section className="lho-chat-window">
       <header className="lho-chat-header">
-        <div className="lho-chat-brand"><span className="lho-chat-avatar"><Globe2 size={22} /></span><div><strong id="lho-chat-title">Lho AI</strong><small>Assistant numérique · Multilingue</small></div></div>
+        <div className="lho-chat-brand"><span className="lho-chat-avatar"><Globe2 size={22} /></span><div><strong id="lho-chat-title">Lhou AI</strong><small>Assistant numérique · Multilingue</small></div></div>
         <div className="lho-chat-header-actions">
           <button type="button" onClick={clearHistory} aria-label="Effacer la conversation" title="Effacer la conversation"><Trash2 size={17} /></button>
-          <button type="button" onClick={onClose} aria-label="Fermer Lho AI"><X size={20} /></button>
+          <button type="button" onClick={onClose} aria-label="Fermer Lhou AI"><X size={20} /></button>
         </div>
       </header>
       <div className="lho-chat-messages" aria-live="polite">
@@ -110,7 +110,7 @@ export default function LhoAI({ onClose }) {
           <p>{message.content}</p>
           {message.role === "assistant" && !message.error && <button type="button" className="lho-read-aloud" onClick={() => readAloud(message.content)}><Volume2 size={15} /> Écouter</button>}
         </article>)}
-        {sending && <div className="lho-chat-message assistant lho-chat-loading"><span></span><span></span><span></span><small>Lho AI rédige une réponse…</small></div>}
+        {sending && <div className="lho-chat-message assistant lho-chat-loading"><span></span><span></span><span></span><small>Lhou AI rédige une réponse…</small></div>}
         <div ref={bottomRef} />
       </div>
       <div className="lho-chat-compose">
