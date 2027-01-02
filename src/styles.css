@@ -303,3 +303,16 @@ img,video,svg{max-width:100%}
 .expertise-detail-visual.has-development-image{background:#f3f3f0;border-color:#e8e5dd}
 .expertise-detail-visual.has-development-image>span{display:none}
 @media(max-width:700px){.expertise-detail-visual{height:220px}.expertise-detail-visual.has-development-image>img{object-fit:contain}}
+
+
+/* L’illustration du développement est utilisée comme fond du visuel hero */
+.expertise-detail-visual.has-development-image{
+  background-color:#f4f2ed;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.04)),url("/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  border:0;
+  box-shadow:none;
+}
+.expertise-detail-visual.has-development-image>span{display:none}
