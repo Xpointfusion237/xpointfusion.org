@@ -358,3 +358,54 @@ img,video,svg{max-width:100%}
   .expertise-detail-grid.has-development-hero h1{font-size:clamp(36px,10vw,52px)}
   .expertise-detail-grid.has-development-hero .expertise-intro{font-size:14px;line-height:1.75}
 }
+
+
+/* Bannière pleine largeur : le visuel couvre toute la section, texte en superposition */
+.expertise-hero.has-development-hero-section{
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(520px,68vw,700px);
+  padding:0;
+  overflow:hidden;
+  background-color:#101820;
+  background-image:
+    linear-gradient(90deg,rgba(8,15,22,.88) 0%,rgba(8,15,22,.68) 48%,rgba(8,15,22,.20) 100%),
+    url("/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+.expertise-hero.has-development-hero-section .container{
+  min-height:inherit;
+  display:flex;
+  align-items:center;
+}
+.expertise-hero.has-development-hero-section .expertise-detail-grid{
+  display:block;
+  width:100%;
+  min-height:inherit;
+  padding:clamp(40px,7vw,90px) 0;
+  background:none;
+}
+.expertise-hero.has-development-hero-section .expertise-detail-grid>div:first-child{
+  position:relative;
+  z-index:1;
+  width:min(100%,700px);
+}
+.expertise-hero.has-development-hero-section .section-kicker{display:none}
+.expertise-hero.has-development-hero-section h1{color:#fff;max-width:680px}
+.expertise-hero.has-development-hero-section .expertise-intro{color:rgba(255,255,255,.9);max-width:640px}
+.expertise-hero.has-development-hero-section .btn-dark{background:#fff;color:#151515}
+.expertise-hero.has-development-hero-section .btn-dark:hover{background:#e8c477;color:#151515}
+@media(max-width:700px){
+  .expertise-hero.has-development-hero-section{
+    min-height:600px;
+    background-image:
+      linear-gradient(180deg,rgba(8,15,22,.80) 0%,rgba(8,15,22,.72) 58%,rgba(8,15,22,.36) 100%),
+      url("/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png");
+    background-position:center;
+  }
+  .expertise-hero.has-development-hero-section .expertise-detail-grid{padding:36px 0}
+  .expertise-hero.has-development-hero-section h1{font-size:clamp(36px,10vw,52px)}
+  .expertise-hero.has-development-hero-section .expertise-intro{font-size:14px;line-height:1.75}
+}
