@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe2, Mic, Send, Volume2, Trash2, X } from "lucide-react";
+import { Globe2, Mic, Send, Volume2, Trash2, X, Copy, Pencil, RefreshCw } from "lucide-react";
 
 export default function LhoAI({ onClose }) {
   const [messages, setMessages] = useState(() => {
@@ -25,19 +25,14 @@ export default function LhoAI({ onClose }) {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
 
-  async function sendMessage() {
-    const content = draft.trim();
-    if (!content || sending) return;
-    const next = [...messages, { role: "user", content, id: Date.now() }];
-    setMessages(next);
-    setDraft("");
+  async function requestAnswer(history) {
     setSending(true);
     setVoiceError("");
     try {
       const response = await fetch("/api/lho-ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) })
+        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Impossible de joindre Lhou AI.");
@@ -45,6 +40,42 @@ export default function LhoAI({ onClose }) {
     } catch (error) {
       setMessages(current => [...current, { role: "assistant", content: error.message || "Une erreur est survenue.", error: true, id: Date.now() + 1 }]);
     } finally { setSending(false); }
+  }
+
+  async function sendMessage() {
+    const content = draft.trim();
+    if (!content || sending) return;
+    const next = [...messages, { role: "user", content, id: Date.now() }];
+    setMessages(next);
+    setDraft("");
+    await requestAnswer(next);
+  }
+
+  async function retryMessage(errorIndex) {
+    if (sending) return;
+    const userIndex = messages.slice(0, errorIndex).findLastIndex(message => message.role === "user");
+    if (userIndex < 0) return;
+    const history = messages.slice(0, userIndex + 1);
+    setMessages(history);
+    await requestAnswer(history);
+  }
+
+  function editMessage(index) {
+    const message = messages[index];
+    if (!message || message.role !== "user" || sending) return;
+    setDraft(message.content);
+    setMessages(messages.slice(0, index));
+    setVoiceError("");
+  }
+
+  async function copyMessage(content) {
+    try {
+      await navigator.clipboard.writeText(content);
+      setVoiceError("Message copié.");
+      window.setTimeout(() => setVoiceError(""), 1800);
+    } catch {
+      setVoiceError("La copie n’est pas autorisée par ce navigateur.");
+    }
   }
 
   function startVoiceInput() {
@@ -108,7 +139,12 @@ export default function LhoAI({ onClose }) {
         </div>}
         {messages.map((message, index) => <article className={message.role === "user" ? "lho-chat-message user" : message.error ? "lho-chat-message assistant error" : "lho-chat-message assistant"} key={message.id || index}>
           <p>{message.content}</p>
-          {message.role === "assistant" && !message.error && <button type="button" className="lho-read-aloud" onClick={() => readAloud(message.content)}><Volume2 size={15} /> Écouter</button>}
+          <div className="lho-message-actions">
+            <button type="button" onClick={() => copyMessage(message.content)} title="Copier" aria-label="Copier le message"><Copy size={14} /> Copier</button>
+            {message.role === "user" && <button type="button" onClick={() => editMessage(index)} disabled={sending} title="Modifier" aria-label="Modifier le message"><Pencil size={14} /> Modifier</button>}
+            {message.role === "assistant" && !message.error && <button type="button" onClick={() => readAloud(message.content)}><Volume2 size={14} /> Écouter</button>}
+            {message.role === "assistant" && message.error && <button type="button" onClick={() => retryMessage(index)} disabled={sending}><RefreshCw size={14} /> Réessayer</button>}
+          </div>
         </article>)}
         {sending && <div className="lho-chat-message assistant lho-chat-loading"><span></span><span></span><span></span><small>Lhou AI rédige une réponse…</small></div>}
         <div ref={bottomRef} />
