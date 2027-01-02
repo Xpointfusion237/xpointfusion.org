@@ -964,3 +964,43 @@ img,video,svg{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .nav-contact{animation:none}
 }
+
+
+/* Menu Assistance : guides, support et accès Lho AI */
+.nav-assistance-dropdown .assistance-submenu{left:-105px;width:340px;min-width:340px;padding:10px}
+.assistance-submenu .assistance-nav-item{
+  display:grid;width:100%;grid-template-columns:36px minmax(0,1fr) 14px;align-items:center;gap:10px;
+  padding:11px 9px;border:0;border-radius:9px;background:transparent;color:#34383b;text-align:left;text-decoration:none;cursor:pointer;
+}
+.assistance-nav-item>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.assistance-nav-item strong{font-size:12px;font-weight:750;color:#24282b}
+.assistance-nav-item small{font-size:10px;line-height:1.4;font-weight:450;color:#777b7d;white-space:normal}
+.assistance-nav-item>svg:last-child{color:#a98a55;opacity:0;transition:opacity .2s,transform .2s}
+.assistance-nav-item:hover{background:#f7f5f0}
+.assistance-nav-item:hover>svg:last-child{opacity:1;transform:translate(2px,-2px)}
+.assistance-nav-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f4f0e7;color:#947037}
+.lho-ai-nav-icon{background:#eeeaf8;color:#6652a2}
+.support-contact-modal{
+  position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:20px;
+  background:rgba(8,13,19,.68);backdrop-filter:blur(7px);
+}
+.support-contact-content{
+  position:relative;width:min(100%,480px);padding:38px;border:1px solid #e9e2d4;border-radius:20px;
+  background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.24);
+}
+.support-modal-close{position:absolute;top:13px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:#f3f1ec;color:#343434;font-size:25px;cursor:pointer}
+.support-modal-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:20px;border-radius:14px;background:#f4f0e7;color:#947037}
+.support-contact-content h3{margin:0 0 12px;font-size:30px;letter-spacing:-.8px;color:#222}
+.support-contact-content>p:not(.section-kicker){margin:0 0 22px;color:#666;line-height:1.75;font-size:14px}
+.support-contact-content .btn{display:inline-flex;align-items:center;gap:10px}
+.support-modal-location{display:flex;align-items:center;gap:8px;margin-top:20px;color:#777;font-size:13px}
+.lho-ai-modal-icon{background:#eeeaf8;color:#6652a2}
+.lho-ai-connection-note{display:flex;align-items:center;gap:9px;padding:13px 15px;border:1px solid #e9e4f1;border-radius:10px;background:#f8f6fb;color:#65558a;font-size:12px}
+.lho-ai-connection-note>span{width:8px;height:8px;border-radius:50%;background:#c08a3d}
+@media(max-width:900px){
+  .nav-assistance-dropdown .assistance-submenu{width:100%;min-width:0;padding:0 0 10px 8px}
+  .assistance-submenu .assistance-nav-item{grid-template-columns:34px minmax(0,1fr) 14px;padding:10px 8px}
+  .assistance-nav-icon{width:32px;height:32px}
+  .assistance-nav-item>svg:last-child{opacity:1}
+}
+@media(max-width:600px){.support-contact-content{padding:30px 23px}.support-contact-content h3{font-size:26px}}
