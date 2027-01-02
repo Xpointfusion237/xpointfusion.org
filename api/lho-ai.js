@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
-      error: "Lho AI n’est pas encore activé. La variable OPENAI_API_KEY doit être configurée dans les paramètres du projet Vercel."
+      error: "Lhou AI n’est pas encore activé. La variable OPENAI_API_KEY doit être configurée dans les paramètres du projet Vercel."
     });
   }
 
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
         messages: [
           {
             role: "system",
-            content: "Tu es Lho AI, l’assistant numérique de XPointFusion.org. Réponds dans la même langue que le dernier message de l’utilisateur. Si la personne écrit en français, réponds en français ; si elle écrit en arabe, réponds en arabe ; adapte-toi de la même façon aux autres langues. Sois précis, pédagogique et honnête. N’invente jamais de faits, de vérifications ou d’actions. Pour les demandes techniques, explique clairement les étapes et signale les risques. Ne demande jamais de mots de passe, codes bancaires ou clés secrètes. Si une information est incertaine ou nécessite des données en direct, dis-le explicitement."
+            content: "Tu es Lhou AI, l’assistant numérique de XPointFusion.org. Réponds dans la même langue que le dernier message de l’utilisateur. Si la personne écrit en français, réponds en français ; si elle écrit en arabe, réponds en arabe ; adapte-toi de la même façon aux autres langues. Sois précis, pédagogique et honnête. N’invente jamais de faits, de vérifications ou d’actions. Pour les demandes techniques, explique clairement les étapes et signale les risques. Ne demande jamais de mots de passe, codes bancaires ou clés secrètes. Si une information est incertaine ou nécessite des données en direct, dis-le explicitement."
           },
           ...safeMessages
         ]
@@ -53,7 +53,7 @@ export default async function handler(req, res) {
 
     const data = await response.json();
     if (!response.ok) {
-      console.error("Lho AI provider error:", data?.error?.message || response.status);
+      console.error("Lhou AI provider error:", data?.error?.message || response.status);
       return res.status(502).json({ error: "Le service IA n’a pas pu traiter la demande. Réessayez plus tard." });
     }
 
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ answer });
   } catch (error) {
-    console.error("Lho AI request failed:", error);
-    return res.status(500).json({ error: "Une erreur technique empêche actuellement Lho AI de répondre." });
+    console.error("Lhou AI request failed:", error);
+    return res.status(500).json({ error: "Une erreur technique empêche actuellement Lhou AI de répondre." });
   }
 }
