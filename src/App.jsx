@@ -395,10 +395,30 @@ function ExpertisePage({ service }) {
   </div>;
 }
 
+function LhoAIFloating() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <button
+      type="button"
+      className="lho-floating-button"
+      onClick={() => setOpen(true)}
+      aria-label="Ouvrir Lhou AI"
+      title="Discuter avec Lhou AI"
+    >
+      <Globe2 size={23} />
+      <span>Lhou AI</span>
+    </button>
+    {open && <LhoAI onClose={() => setOpen(false)} />}
+  </>;
+}
+
 function App() {
   const currentPath = window.location.pathname.replace(/\/$/, "");
   const currentExpertise = services.find(service => currentPath === `/expertises/${expertiseDetails[service.id]?.slug}`);
-  return currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />;
+  return <>
+    {currentExpertise ? <ExpertisePage service={currentExpertise} /> : <HomeApp />}
+    <LhoAIFloating />
+  </>;
 }
 
 export default App;
