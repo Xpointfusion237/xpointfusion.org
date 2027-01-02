@@ -409,3 +409,33 @@ img,video,svg{max-width:100%}
   .expertise-hero.has-development-hero-section h1{font-size:clamp(36px,10vw,52px)}
   .expertise-hero.has-development-hero-section .expertise-intro{font-size:14px;line-height:1.75}
 }
+
+
+/* Bouton de contact des pages expertise : transparent, arrondi et animé */
+.expertise-hero .expertise-detail-grid .btn.btn-dark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:14px 23px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:12px;
+  background:transparent;
+  color:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.34);
+  animation:expertise-contact-pulse 2.2s ease-out infinite;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.expertise-hero .expertise-detail-grid .btn.btn-dark:hover{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-color:#fff;
+}
+@keyframes expertise-contact-pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.32)}
+  70%{box-shadow:0 0 0 11px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .expertise-hero .expertise-detail-grid .btn.btn-dark{animation:none}
+}
