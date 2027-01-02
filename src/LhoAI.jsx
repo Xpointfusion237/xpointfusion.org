@@ -9,6 +9,8 @@ export default function LhoAI({ onClose }) {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
+  const [voiceLanguage, setVoiceLanguage] = useState("fr-FR");
+  const [listening, setListening] = useState(false);
   const [voiceError, setVoiceError] = useState("");
   const recognitionRef = useRef(null);
   const bottomRef = useRef(null);
@@ -54,7 +56,7 @@ export default function LhoAI({ onClose }) {
     setVoiceError("");
     recognitionRef.current?.stop();
     const recognition = new SpeechRecognition();
-    recognition.lang = "fr-FR";
+    recognition.lang = voiceLanguage;
     recognition.interimResults = true;
     recognition.continuous = false;
     recognition.onresult = event => {
@@ -63,9 +65,9 @@ export default function LhoAI({ onClose }) {
     recognition.onerror = event => {
       setVoiceError(event.error === "not-allowed" ? "Autorisez le microphone dans les paramètres du navigateur." : "La dictée vocale a échoué. Utilisez le clavier.");
     };
-    recognition.onend = () => { recognitionRef.current = null; };
+    recognition.onend = () => { recognitionRef.current = null; setListening(false); };
     recognitionRef.current = recognition;
-    try { recognition.start(); }
+    try { recognition.start(); setListening(true); }
     catch { setVoiceError("Le microphone est déjà en cours d’utilisation."); }
   }
 
@@ -112,9 +114,10 @@ export default function LhoAI({ onClose }) {
         <div ref={bottomRef} />
       </div>
       <div className="lho-chat-compose">
+        <div className="lho-voice-settings"><label htmlFor="lho-voice-language">Langue du microphone</label><select id="lho-voice-language" value={voiceLanguage} onChange={event => setVoiceLanguage(event.target.value)} disabled={listening}><option value="fr-FR">Français</option><option value="en-US">English</option><option value="ar-SA">العربية</option></select></div>
         {voiceError && <p className="lho-chat-notice" role="status">{voiceError}</p>}
         <form onSubmit={event => { event.preventDefault(); sendMessage(); }}>
-          <button className="lho-mic-button" type="button" onClick={startVoiceInput} disabled={!voiceSupported} aria-label="Dicter un message" title={voiceSupported ? "Dicter un message" : "Dictée non prise en charge"}><Mic size={19} /></button>
+          <button className="lho-mic-button" type="button" onClick={startVoiceInput} disabled={!voiceSupported} aria-label="Dicter un message" title={listening ? "Écoute en cours" : voiceSupported ? "Dicter un message" : "Dictée non prise en charge"}><Mic size={19} />{listening && <span className="lho-mic-live" />}</button>
           <textarea value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Écrivez votre message…" rows={1} aria-label="Votre message" />
           <button className="lho-send-button" type="submit" disabled={!draft.trim() || sending} aria-label="Envoyer le message"><Send size={18} /></button>
         </form>
