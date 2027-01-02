@@ -312,7 +312,13 @@ function ExpertisePage({ service }) {
       </div>
     </header>
     <main>
-      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : ""}`}>
+      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : ""}`}>
+        {service.id === "expertise-cybersecurite" && <>
+          <video className="expertise-cyber-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+            <source src="/hero_baniere/bouclier_24mo.mp4" type="video/mp4" />
+          </video>
+          <div className="expertise-cyber-overlay" />
+        </>}
         <div className="container">
           <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
             <div>
@@ -320,7 +326,7 @@ function ExpertisePage({ service }) {
               <p className="expertise-intro">{detail.intro}</p>
               <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
             </div>
-            {service.id !== "expertise-developpement" && <div className="expertise-detail-visual" role="img"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>}
+            {service.id !== "expertise-developpement" && service.id !== "expertise-cybersecurite" && <div className="expertise-detail-visual" role="img"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>}
           </div>
         </div>
       </section>
