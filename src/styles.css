@@ -1004,3 +1004,68 @@ img,video,svg{max-width:100%}
   .assistance-nav-item>svg:last-child{opacity:1}
 }
 @media(max-width:600px){.support-contact-content{padding:30px 23px}.support-contact-content h3{font-size:26px}}
+
+
+/* Lho AI — interface conversationnelle mobile-first */
+.lho-chat-overlay{
+  position:fixed;z-index:1200;inset:0;display:grid;place-items:center;padding:18px;
+  background:rgba(7,12,19,.72);backdrop-filter:blur(8px);
+}
+.lho-chat-window{
+  display:flex;flex-direction:column;width:min(100%,820px);height:min( min(820px, calc(100dvh - 36px)), 900px);
+  min-height:420px;overflow:hidden;border:1px solid #e9e4da;border-radius:22px;background:#fbfaf7;
+  box-shadow:0 28px 90px rgba(0,0,0,.28);
+}
+.lho-chat-header{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 21px;
+  border-bottom:1px solid #ece8df;background:#fff;
+}
+.lho-chat-brand{display:flex;align-items:center;gap:12px}
+.lho-chat-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#f0e9dc;color:#98713a}
+.lho-chat-brand>div{display:grid;gap:3px}
+.lho-chat-brand strong{font-size:16px;color:#202326}
+.lho-chat-brand small{font-size:11px;color:#85817a}
+.lho-chat-header-actions{display:flex;gap:8px}
+.lho-chat-header-actions button{
+  display:grid;place-items:center;width:36px;height:36px;border:1px solid #e9e5dc;border-radius:10px;
+  background:#fff;color:#666;cursor:pointer;
+}
+.lho-chat-header-actions button:hover{background:#f5f1e9;color:#252525}
+.lho-chat-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:25px clamp(15px,4vw,34px)}
+.lho-chat-welcome{margin:auto;max-width:490px;text-align:center}
+.lho-chat-welcome>span{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border-radius:19px;background:#f0e9dc;color:#98713a}
+.lho-chat-welcome h3{margin:0 0 9px;color:#242629;font-size:clamp(21px,4vw,27px);letter-spacing:-.6px}
+.lho-chat-welcome p{margin:0;color:#77736d;font-size:13px;line-height:1.75}
+.lho-chat-suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lho-chat-suggestions button{padding:9px 12px;border:1px solid #e6dfd1;border-radius:999px;background:#fff;color:#61543e;font-size:11px;cursor:pointer}
+.lho-chat-message{max-width:min(85%,650px);padding:13px 16px;border-radius:15px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.lho-chat-message p{margin:0;white-space:pre-wrap}
+.lho-chat-message.user{align-self:flex-end;border:1px solid #dfd2b8;border-bottom-right-radius:5px;background:#f1e8d8;color:#332d23}
+.lho-chat-message.assistant{align-self:flex-start;border:1px solid #e9e6df;border-bottom-left-radius:5px;background:#fff;color:#33383b}
+.lho-chat-message.error{border-color:#efd7d2;background:#fff8f6;color:#9b3d32}
+.lho-read-aloud{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 0;border:0;background:none;color:#8b6b37;font-size:11px;cursor:pointer}
+.lho-chat-loading{display:flex;align-items:center;gap:5px}
+.lho-chat-loading>span{width:6px;height:6px;border-radius:50%;background:#b39461;animation:lho-dot 1s infinite ease-in-out}
+.lho-chat-loading>span:nth-child(2){animation-delay:.15s}.lho-chat-loading>span:nth-child(3){animation-delay:.3s}
+.lho-chat-loading small{margin-left:7px;color:#85817a;font-size:11px}
+@keyframes lho-dot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.lho-chat-compose{padding:14px clamp(12px,3vw,25px) 13px;border-top:1px solid #ece8df;background:#fff}
+.lho-chat-compose form{display:flex;align-items:flex-end;gap:9px;padding:8px;border:1px solid #e6e1d8;border-radius:15px;background:#fbfaf8}
+.lho-chat-compose textarea{flex:1;min-width:0;max-height:120px;resize:vertical;padding:9px 3px;border:0;outline:0;background:transparent;color:#282b2d;font:inherit;font-size:13px;line-height:1.5}
+.lho-chat-compose textarea:focus{outline:0}
+.lho-mic-button,.lho-send-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:0;border-radius:11px;cursor:pointer}
+.lho-mic-button{background:#f0ece4;color:#80653b}
+.lho-mic-button:disabled{opacity:.35;cursor:not-allowed}
+.lho-send-button{background:#a98243;color:#fff}
+.lho-send-button:disabled{opacity:.4;cursor:not-allowed}
+.lho-chat-notice{margin:0 0 9px;color:#9a5639;font-size:11px;line-height:1.5}
+.lho-chat-privacy{display:block;margin:9px 5px 0;color:#96918a;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:600px){
+  .lho-chat-overlay{padding:0}
+  .lho-chat-window{width:100%;height:100dvh;min-height:0;border:0;border-radius:0}
+  .lho-chat-header{padding:13px 15px;padding-top:max(13px,env(safe-area-inset-top))}
+  .lho-chat-messages{padding:20px 13px}
+  .lho-chat-message{max-width:91%;font-size:13px}
+  .lho-chat-compose{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.lho-chat-loading>span{animation:none}}
