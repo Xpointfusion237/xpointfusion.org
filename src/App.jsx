@@ -291,6 +291,15 @@ function HomeApp() {
         <div className="container hero-bottom"><span>Basés en Côte d’Ivoire</span><span className="bottom-line" /><span>Ouverts sur le monde</span></div>
       </section>
 
+      <section className="proof-stats" aria-label="XPointFusion en chiffres">
+        <div className="container proof-stats-grid">
+          <article className="proof-stat"><strong>10 000<span>+</span></strong><p>visiteurs</p></article>
+          <article className="proof-stat"><strong>300<span>+</span></strong><p>prestations réalisées</p></article>
+          <article className="proof-stat"><strong>07</strong><p>domaines d’expertise</p></article>
+          <article className="proof-stat proof-stat-message"><strong>À vos côtés</strong><p>en Côte d’Ivoire et au-delà</p></article>
+        </div>
+      </section>
+
       <section className="intro section-pad">
         <div className="container intro-grid">
           <p className="section-kicker">01 — NOTRE APPROCHE</p>
