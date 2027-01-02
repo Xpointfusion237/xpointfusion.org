@@ -11,7 +11,7 @@
 /* Bannière vidéo : animations d'expertise */
 .hero-showcase{height:450px;min-width:0;position:relative;background:#101113;border:1px solid rgba(181,139,67,.28);overflow:hidden;border-radius:3px;box-shadow:0 24px 60px rgba(23,25,28,.12)}
 .hero-video-frame{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 45%,#292a2c 0%,#111214 68%)}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#101113}
 .hero-video-shade{position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));pointer-events:none}
 .hero-video-label{position:absolute;left:25px;bottom:34px;max-width:72%;color:#fff;pointer-events:none}
 .hero-video-label>span{display:block;color:#d8b875;font-size:9px;font-weight:700;letter-spacing:1.8px;margin-bottom:8px}
@@ -31,7 +31,7 @@
 .project-video-card{background:#fff;border:1px solid #e3e0d8;min-width:0;transition:transform .2s,border-color .2s}
 .project-video-card:hover{transform:translateY(-4px);border-color:#c4a36a}
 .project-video-preview{position:relative;display:block;width:100%;height:205px;padding:0;border:0;background:#111;overflow:hidden;cursor:pointer}
-.project-video-preview video{width:100%;height:100%;display:block;object-fit:cover;opacity:.88;transition:transform .35s,opacity .35s}
+.project-video-preview video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;opacity:.88;transition:transform .35s,opacity .35s}
 .project-video-card:hover .project-video-preview video{transform:scale(1.04);opacity:1}
 .project-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(0,0,0,.28),transparent)}
 .project-play span{width:48px;height:48px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;padding-left:3px;color:#fff;background:rgba(15,16,18,.45);font-size:15px}
