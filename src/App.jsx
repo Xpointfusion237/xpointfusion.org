@@ -313,12 +313,7 @@ function ExpertisePage({ service }) {
     </header>
     <main>
       <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : ""}`}>
-        {service.id === "expertise-cybersecurite" && <>
-          <video className="expertise-cyber-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-            <source src="/hero_baniere/bouclier_24mo.mp4" type="video/mp4" />
-          </video>
-          <div className="expertise-cyber-overlay" />
-        </>}
+        {service.id === "expertise-cybersecurite" && <div className="expertise-cyber-overlay" aria-hidden="true" />}
         <div className="container">
           <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
             <div>
