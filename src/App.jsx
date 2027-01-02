@@ -406,25 +406,16 @@ function ExpertisePage({ service }) {
 
 function LhoAIFloating() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   return <>
-    {!open && <aside className="lho-ai-bubble" aria-label="Assistant Lhou AI">
-      <div className="lho-ai-bubble-identity">
-        <span className="lho-ai-bubble-avatar"><Globe2 size={21} /></span>
-        <span className="lho-ai-bubble-label">
-          <strong>Lhou AI</strong>
-          <small>Assistant numérique · Multilingue</small>
-        </span>
-        <button
-          type="button"
-          className="lho-ai-bubble-expand"
-          onClick={() => setOpen(true)}
-          aria-label="Agrandir Lhou AI"
-          title="Ouvrir Lhou AI"
-        ><Maximize2 size={17} /></button>
-      </div>
-      <p>Une question ? Je peux vous aider.</p>
-    </aside>}
-    {open && <LhoAI onClose={() => setOpen(false)} />}
+    {!open && <button type="button" className="lho-floating-button" onClick={() => setOpen(true)} aria-label="Ouvrir Lhou AI">
+      <Globe2 size={19} /><span>Lhou AI</span>
+    </button>}
+    {open && <LhoAI
+      expanded={expanded}
+      onExpand={() => setExpanded(true)}
+      onClose={() => { setOpen(false); setExpanded(false); }}
+    />}
   </>;
 }
 
