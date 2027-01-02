@@ -6,10 +6,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Méthode non autorisée." });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
-      error: "Lhou AI n’est pas encore activé. La variable OPENAI_API_KEY doit être configurée dans les paramètres du projet Vercel."
+      error: "Lhou AI n’est pas encore activé. La variable GEMINI_API_KEY doit être configurée dans les paramètres du projet Vercel."
     });
   }
 
@@ -22,8 +22,8 @@ export default async function handler(req, res) {
     )
     .slice(-12)
     .map(message => ({
-      role: message.role,
-      content: message.content.slice(0, 6000)
+      role: message.role === "assistant" ? "model" : "user",
+      parts: [{ text: message.content.slice(0, 6000) }]
     }));
 
   if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") {
@@ -31,40 +31,52 @@ export default async function handler(req, res) {
   }
 
   try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        temperature: 0.5,
-        max_tokens: 900,
-        messages: [
-          {
-            role: "system",
-            content: "Tu es Lhou AI, l’assistant numérique de XPointFusion.org. Réponds dans la même langue que le dernier message de l’utilisateur. Si la personne écrit en français, réponds en français ; si elle écrit en arabe, réponds en arabe ; adapte-toi de la même façon aux autres langues. Sois précis, pédagogique et honnête. N’invente jamais de faits, de vérifications ou d’actions. Pour les demandes techniques, explique clairement les étapes et signale les risques. Ne demande jamais de mots de passe, codes bancaires ou clés secrètes. Si une information est incertaine ou nécessite des données en direct, dis-le explicitement."
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: "Tu es Lhou AI, l’assistant numérique de XPointFusion.org. Réponds dans la même langue que le dernier message de l’utilisateur. Si la personne écrit en français, réponds en français ; si elle écrit en arabe, réponds en arabe ; adapte-toi de la même façon aux autres langues. Sois précis, pédagogique et honnête. N’invente jamais de faits, de vérifications ou d’actions. Pour les demandes techniques, explique clairement les étapes et signale les risques. Ne demande jamais de mots de passe, codes bancaires ou clés secrètes. Si une information est incertaine ou nécessite des données en direct, dis-le explicitement."
+            }]
           },
-          ...safeMessages
-        ]
-      })
-    });
+          contents: safeMessages,
+          generationConfig: {
+            temperature: 0.5,
+            maxOutputTokens: 900
+          }
+        })
+      }
+    );
 
     const data = await response.json();
     if (!response.ok) {
-      console.error("Lhou AI provider error:", data?.error?.message || response.status);
-      return res.status(502).json({ error: "Le service IA n’a pas pu traiter la demande. Réessayez plus tard." });
+      console.error("Lhou AI Gemini error:", response.status, data?.error?.status || data?.error?.message || "Unknown provider error");
+      return res.status(502).json({
+        error: "Le service IA n’a pas pu traiter la demande. Réessayez plus tard."
+      });
     }
 
-    const answer = data?.choices?.[0]?.message?.content?.trim();
+    const answer = data?.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
+
     if (!answer) {
+      console.error("Lhou AI Gemini returned no text:", data?.promptFeedback?.blockReason || "Empty candidate");
       return res.status(502).json({ error: "Le service IA a renvoyé une réponse vide." });
     }
 
     return res.status(200).json({ answer });
   } catch (error) {
-    console.error("Lhou AI request failed:", error);
-    return res.status(500).json({ error: "Une erreur technique empêche actuellement Lhou AI de répondre." });
+    console.error("Lhou AI request failed:", error?.message || error);
+    return res.status(500).json({
+      error: "Une erreur technique empêche actuellement Lhou AI de répondre."
+    });
   }
 }
