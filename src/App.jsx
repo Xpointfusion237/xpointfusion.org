@@ -171,28 +171,42 @@ function Brand() {
 function HomeApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertiseOpen, setExpertiseOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [activeProjectVideo, setActiveProjectVideo] = useState(null);
-  const closeMenu = () => setMenuOpen(false);
-  const nav = [["Expertises", "#expertises"], ["Solutions", "#solutions"], ["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
+  const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); };
+  const nav = [["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
     <header className="header">
       <div className="container nav-wrap">
         <Brand />
         <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
         <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"}>
+          <a className="nav-home" href="/#accueil" onClick={closeMenu}>Accueil</a>
           <div className={expertiseOpen ? "nav-dropdown nav-dropdown-open" : "nav-dropdown"}>
-            <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => setExpertiseOpen(open => !open)}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => { setExpertiseOpen(open => !open); setSolutionsOpen(false); }}>
               Expertises <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="expertises-submenu">
-              {services.map(service => <a key={service.number} href={`/expertises/${expertiseDetails[service.id].slug}`} onClick={() => { setExpertiseOpen(false); closeMenu(); }}>{service.title}</a>)}
+              {services.map(service => <a key={service.number} href={`/expertises/${expertiseDetails[service.id].slug}`} onClick={closeMenu}>{service.title}</a>)}
             </div>
           </div>
-          {nav.slice(1).map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Parlons de votre projet <ArrowUpRight size={16} /></a>
+          <div className={solutionsOpen ? "nav-dropdown nav-dropdown-open nav-solutions-dropdown" : "nav-dropdown nav-solutions-dropdown"}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={solutionsOpen} aria-controls="solutions-submenu" onClick={() => { setSolutionsOpen(open => !open); setExpertiseOpen(false); }}>
+              Solutions <ChevronDown size={15} className="nav-chevron" />
+            </button>
+            <div className="nav-dropdown-menu solutions-submenu" id="solutions-submenu">
+              {solutions.map(({ name, tag, text, icon: Icon }) => <a className="solution-nav-item" key={name} href="#solutions" onClick={closeMenu}>
+                <span className="solution-nav-icon"><Icon size={19} /></span>
+                <span><strong>{name}</strong><small>{tag} · {text}</small></span>
+                <ArrowUpRight size={14} className="solution-nav-arrow" />
+              </a>)}
+            </div>
+          </div>
+          {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Demander un devis <ArrowUpRight size={16} /></a>
         </nav>
       </div>
     </header>
