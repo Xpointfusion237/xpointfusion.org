@@ -439,3 +439,28 @@ img,video,svg{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .expertise-hero .expertise-detail-grid .btn.btn-dark{animation:none}
 }
+
+
+/* Accueil — bouton principal de contact : même traitement que les pages expertise */
+.contact .contact-panel .contact-actions>.btn.btn-gold{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:14px 23px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:12px;
+  background:transparent;
+  color:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.34);
+  animation:expertise-contact-pulse 2.2s ease-out infinite;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.contact .contact-panel .contact-actions>.btn.btn-gold:hover{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-color:#fff;
+}
+@media(prefers-reduced-motion:reduce){
+  .contact .contact-panel .contact-actions>.btn.btn-gold{animation:none}
+}
