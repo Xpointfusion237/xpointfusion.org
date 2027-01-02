@@ -322,7 +322,7 @@ function ExpertisePage({ service }) {
               <p className="expertise-intro">{detail.intro}</p>
               <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
             </div>
-            <div className="expertise-detail-icon"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>
+            <div className={`expertise-detail-visual ${service.id === "expertise-developpement" ? "has-development-image" : ""}`}>{service.id === "expertise-developpement" ? <img src="/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png" alt="Illustration du développement logiciel et de l’innovation numérique" /> : <Icon size={76} strokeWidth={1.2} />}<span>{service.number}</span></div>
           </div>
         </div>
       </section>
