@@ -829,3 +829,138 @@ img,video,svg{max-width:100%}
   .expertise-hero.has-formation-hero-section h1{font-size:clamp(36px,10vw,52px);letter-spacing:-1px}
   .expertise-hero.has-formation-hero-section .expertise-intro{font-size:14px;line-height:1.75}
 }
+
+
+/* TOP BAR — navigation principale et menus déroulants */
+.header{
+  height:84px;
+  background:rgba(255,255,255,.91);
+  border-bottom:1px solid rgba(20,20,20,.07);
+  box-shadow:0 5px 22px rgba(20,24,28,.035);
+}
+.nav{gap:clamp(15px,1.7vw,25px);font-size:13px;white-space:nowrap}
+.nav>a:not(.nav-contact){color:#454a4e}
+.nav-home{transition:color .2s ease}
+.nav-dropdown-trigger{color:#454a4e}
+.nav-contact{
+  justify-content:center;
+  padding:12px 17px;
+  border:1px solid #b58b43;
+  border-radius:12px;
+  background:rgba(255,255,255,.45);
+  color:#28251f;
+  box-shadow:0 0 0 0 rgba(181,139,67,.30);
+  animation:nav-contact-pulse 2.4s ease-out infinite;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.nav-contact:hover{
+  background:#b58b43;
+  border-color:#b58b43;
+  color:#fff;
+}
+@keyframes nav-contact-pulse{
+  0%{box-shadow:0 0 0 0 rgba(181,139,67,.28)}
+  70%{box-shadow:0 0 0 9px rgba(181,139,67,0)}
+  100%{box-shadow:0 0 0 0 rgba(181,139,67,0)}
+}
+.nav-dropdown-menu{
+  top:calc(100% + 20px);
+  min-width:270px;
+  padding:9px;
+  border:1px solid #e9e4da;
+  border-radius:12px;
+  box-shadow:0 18px 42px rgba(20,24,28,.13);
+}
+.nav-dropdown-menu a{border-radius:8px}
+.nav-solutions-dropdown .solutions-submenu{
+  left:-95px;
+  width:370px;
+  min-width:370px;
+  padding:10px;
+}
+.solutions-submenu .solution-nav-item{
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) 15px;
+  align-items:center;
+  gap:11px;
+  padding:12px 10px;
+  color:#33383c;
+  text-decoration:none;
+}
+.solution-nav-icon{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:#f4f0e7;
+  color:#947037;
+}
+.solution-nav-item>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.solution-nav-item strong{font-size:12px;font-weight:750;color:#24282b}
+.solution-nav-item small{
+  display:-webkit-box;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  white-space:normal;
+  font-size:10px;
+  line-height:1.45;
+  font-weight:450;
+  color:#777b7d;
+}
+.solution-nav-arrow{color:#a98a55;opacity:0;transition:opacity .2s,transform .2s}
+.solutions-submenu .solution-nav-item:hover{background:#f7f5f0}
+.solutions-submenu .solution-nav-item:hover .solution-nav-arrow{opacity:1;transform:translate(2px,-2px)}
+@media(max-width:1100px) and (min-width:901px){
+  .nav{gap:13px;font-size:12px}
+  .nav-contact{padding:11px 12px}
+}
+@media(max-width:900px){
+  .header{height:84px}
+  .nav{
+    gap:0;
+    white-space:normal;
+    background:rgba(255,255,255,.98);
+    backdrop-filter:blur(16px);
+  }
+  .nav>a:not(.nav-contact){
+    display:flex;
+    align-items:center;
+    min-height:48px;
+    padding:14px 2px;
+    border-bottom:1px solid #e8e6df;
+    font-size:14px;
+  }
+  .nav-dropdown{display:block;width:100%;border-bottom:1px solid #e8e6df}
+  .nav-dropdown-trigger{width:100%;justify-content:space-between;padding:15px 2px;font-size:14px}
+  .nav-dropdown-menu{
+    position:static;
+    min-width:0;
+    width:100%;
+    padding:0 0 8px 12px;
+    border:0;
+    box-shadow:none;
+    background:transparent;
+    border-radius:0;
+  }
+  .nav-dropdown-menu a{display:block;padding:11px 12px;font-size:13px;border-left:2px solid #e3d6bc;border-radius:0}
+  .nav-solutions-dropdown .solutions-submenu{width:100%;min-width:0;padding:0 0 10px 8px}
+  .solutions-submenu .solution-nav-item{
+    display:grid;
+    grid-template-columns:34px minmax(0,1fr) 14px;
+    padding:10px 8px;
+    border-left:0;
+    border-radius:8px;
+  }
+  .solution-nav-icon{width:32px;height:32px}
+  .solution-nav-arrow{opacity:1}
+  .nav-contact{margin-top:14px;min-height:48px}
+}
+@media(max-width:600px){
+  .header{height:78px}
+  .nav{max-height:calc(100svh - 78px);overflow-y:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-contact{animation:none}
+}
