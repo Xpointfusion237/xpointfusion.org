@@ -1086,3 +1086,26 @@ img,video,svg{max-width:100%}
 .lho-message-actions button{display:inline-flex;align-items:center;gap:5px;padding:3px 0;border:0;background:transparent;color:#8b6b37;font-size:11px;cursor:pointer}
 .lho-message-actions button:disabled{opacity:.45;cursor:not-allowed}
 .lho-message-actions button:hover{color:#5e451e}
+
+
+/* Accès flottant permanent à Lhou AI */
+.lho-floating-button{
+  position:fixed;right:24px;bottom:24px;z-index:1100;
+  display:flex;align-items:center;gap:10px;padding:13px 18px;
+  border:1px solid rgba(255,255,255,.24);border-radius:999px;
+  background:linear-gradient(135deg,#17191d,#34302a);
+  color:#f4d9a5;font:700 13px/1 inherit;
+  box-shadow:0 10px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);
+  cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.lho-floating-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 36px rgba(0,0,0,.3),0 0 0 4px rgba(190,153,91,.13);
+  background:linear-gradient(135deg,#29251e,#51432d);
+}
+.lho-floating-button svg{color:#e6bd78}
+@media(max-width:600px){
+  .lho-floating-button{right:15px;bottom:16px;padding:12px 15px;gap:8px}
+  .lho-floating-button span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.lho-floating-button{transition:none}}
