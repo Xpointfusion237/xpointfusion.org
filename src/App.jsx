@@ -215,11 +215,7 @@ function HomeApp() {
               Assistance <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu assistance-submenu" id="assistance-submenu">
-              <a className="assistance-nav-item" href="#assistance" onClick={() => openHelpCategory("Tous")}><span className="assistance-nav-icon"><BookOpen size={18} /></span><span><strong>Centre d’aide</strong><small>Tous les guides et solutions pratiques</small></span><ArrowUpRight size={14} /></a>
-              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Informatique")}><span className="assistance-nav-icon"><Monitor size={18} /></span><span><strong>Informatique</strong><small>Windows, ordinateurs et logiciels</small></span><ArrowUpRight size={14} /></button>
-              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Téléphonie")}><span className="assistance-nav-icon"><Smartphone size={18} /></span><span><strong>Téléphonie</strong><small>Android et iPhone</small></span><ArrowUpRight size={14} /></button>
-              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Réseaux")}><span className="assistance-nav-icon"><Wifi size={18} /></span><span><strong>Réseaux & Internet</strong><small>Wi-Fi, routeurs et connexion</small></span><ArrowUpRight size={14} /></button>
-              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Cybersécurité")}><span className="assistance-nav-icon"><ShieldCheck size={18} /></span><span><strong>Sécurité</strong><small>Comptes et bonnes pratiques</small></span><ArrowUpRight size={14} /></button>
+              <a className="assistance-nav-item" href="#assistance" onClick={() => openHelpCategory("Tous")}><span className="assistance-nav-icon"><BookOpen size={18} /></span><span><strong>Centre d’aide</strong><small>Guides, catégories et solutions pratiques</small></span><ArrowUpRight size={14} /></a>
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setSupportModalOpen(true); }}><span className="assistance-nav-icon"><LifeBuoy size={18} /></span><span><strong>Contacter le support</strong><small>Coordonnées et contact direct</small></span><ArrowUpRight size={14} /></button>
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lhou AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
@@ -277,8 +273,21 @@ function HomeApp() {
             <Search size={20} />
             <input value={helpQuery} onChange={e => setHelpQuery(e.target.value)} placeholder="Ex. : iPhone sans réseau, Wi-Fi, ordinateur lent…" aria-label="Rechercher un problème" />
           </div>
-          <div className="help-categories">
-            {["Tous", "Téléphonie", "Informatique", "Réseaux", "Cybersécurité"].map(category => <button key={category} className={helpCategory === category ? "help-filter active" : "help-filter"} onClick={() => setHelpCategory(category)}>{category}</button>)}
+          <div className="help-category-grid">
+            {[
+              { name: "Informatique", description: "Windows, ordinateurs et logiciels", icon: Monitor },
+              { name: "Téléphonie", description: "Android et iPhone", icon: Smartphone },
+              { name: "Réseaux", title: "Réseaux & Internet", description: "Wi-Fi, routeurs et connexions", icon: Wifi },
+              { name: "Cybersécurité", title: "Sécurité", description: "Comptes et bonnes pratiques", icon: ShieldCheck }
+            ].map(({ name, title, description, icon: Icon }) => <button type="button" key={name} className={helpCategory === name ? "help-category-card active" : "help-category-card"} onClick={() => { setHelpCategory(helpCategory === name ? "Tous" : name); setSelectedGuide(null); }}>
+              <span className="help-category-icon"><Icon size={25} /></span>
+              <span className="help-category-copy"><strong>{title || name}</strong><small>{description}</small></span>
+              <ArrowUpRight className="help-category-arrow" size={17} />
+            </button>)}
+          </div>
+          <div className="help-results-heading">
+            <strong>{helpCategory === "Tous" ? "Tous les guides" : `Guides : ${helpCategory === "Réseaux" ? "Réseaux & Internet" : helpCategory === "Cybersécurité" ? "Sécurité" : helpCategory}`}</strong>
+            <button type="button" className="help-all-link" onClick={() => { setHelpCategory("Tous"); setSelectedGuide(null); }}>Afficher tous les sujets</button>
           </div>
           {selectedGuide ? <article className="guide-detail">
             <button className="guide-back" onClick={() => setSelectedGuide(null)}>← Retour aux solutions</button>
