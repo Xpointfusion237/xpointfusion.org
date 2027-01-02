@@ -1069,3 +1069,13 @@ img,video,svg{max-width:100%}
   .lho-chat-compose{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.lho-chat-loading>span{animation:none}}
+
+
+/* Lho AI — réglages de dictée multilingue */
+.lho-voice-settings{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 4px 9px;color:#85817a;font-size:10px}
+.lho-voice-settings select{max-width:150px;padding:6px 9px;border:1px solid #e6e1d8;border-radius:8px;background:#fff;color:#514b41;font:inherit;font-size:11px}
+.lho-voice-settings select:disabled{opacity:.55}
+.lho-mic-button{position:relative}
+.lho-mic-live{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#d34e43;box-shadow:0 0 0 3px rgba(211,78,67,.16);animation:lho-mic-pulse 1.1s infinite}
+@keyframes lho-mic-pulse{50%{box-shadow:0 0 0 6px rgba(211,78,67,0)}}
+@media(prefers-reduced-motion:reduce){.lho-mic-live{animation:none}}
