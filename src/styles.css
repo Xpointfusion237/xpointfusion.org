@@ -1334,3 +1334,27 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .project-video-card:hover,.btn:hover{transform:none}
 }
+
+
+/* Repères de confiance — chiffres clés XPointFusion */
+.proof-stats{
+  position:relative;z-index:1;padding:27px 0 30px;
+  border-top:1px solid #eae5dc;border-bottom:1px solid #eae5dc;
+  background:linear-gradient(110deg,#f7f4ed 0%,#fff 52%,#f5f1e8 100%);
+}
+.proof-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.proof-stat{min-width:0;padding:4px 20px;border-left:1px solid #e5ded1}
+.proof-stat:first-child{border-left:0;padding-left:0}
+.proof-stat strong{display:block;color:#26292c;font:700 clamp(27px,3.3vw,39px)/1.1 Manrope,sans-serif;letter-spacing:-1.4px}
+.proof-stat strong span{color:#b18b4b}
+.proof-stat p{margin:8px 0 0;color:#77736c;font-size:12px;line-height:1.5}
+.proof-stat-message strong{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.6px}
+@media(max-width:700px){
+  .proof-stats{padding:22px 0}
+  .proof-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .proof-stat{padding:3px 12px;border-left:1px solid #e5ded1}
+  .proof-stat:nth-child(odd){border-left:0;padding-left:0}
+  .proof-stat strong{font-size:30px}
+  .proof-stat-message strong{font-size:22px}
+  .proof-stat p{margin-top:5px;font-size:11px}
+}
