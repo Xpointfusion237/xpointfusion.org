@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe2, Mic, Send, Volume2, Trash2, X, Copy, Pencil, RefreshCw } from "lucide-react";
+import { Globe2, Mic, Send, Volume2, Trash2, X, Copy, Pencil, RefreshCw, Maximize2 } from "lucide-react";
 
-export default function LhoAI({ onClose }) {
+export default function LhoAI({ onClose, expanded = false, onExpand }) {
   const [messages, setMessages] = useState(() => {
     try { return JSON.parse(localStorage.getItem("xpf-lho-ai-history") || "[]"); }
     catch { return []; }
@@ -119,12 +119,13 @@ export default function LhoAI({ onClose }) {
     setVoiceError("");
   }
 
-  return <div className="lho-chat-overlay" role="dialog" aria-modal="true" aria-labelledby="lho-chat-title">
-    <section className="lho-chat-window">
+  return <div className={expanded ? "lho-chat-overlay is-expanded" : "lho-chat-overlay is-compact"} role="dialog" aria-modal={expanded} aria-labelledby="lho-chat-title">
+    <section className={expanded ? "lho-chat-window is-expanded" : "lho-chat-window is-compact"}>
       <header className="lho-chat-header">
         <div className="lho-chat-brand"><span className="lho-chat-avatar"><Globe2 size={22} /></span><div><strong id="lho-chat-title">Lhou AI</strong><small>Assistant numérique · Multilingue</small></div></div>
         <div className="lho-chat-header-actions">
           <button type="button" onClick={clearHistory} aria-label="Effacer la conversation" title="Effacer la conversation"><Trash2 size={17} /></button>
+          {!expanded && <button type="button" onClick={onExpand} aria-label="Agrandir Lhou AI" title="Agrandir"><Maximize2 size={17} /></button>}
           <button type="button" onClick={onClose} aria-label="Fermer Lhou AI"><X size={20} /></button>
         </div>
       </header>
