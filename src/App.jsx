@@ -174,13 +174,14 @@ function HomeApp() {
   const [expertiseOpen, setExpertiseOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [assistanceOpen, setAssistanceOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
   const [lhoAiOpen, setLhoAiOpen] = useState(false);
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [activeProjectVideo, setActiveProjectVideo] = useState(null);
-  const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); };
+  const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); setAboutOpen(false); };
   const openHelpCategory = category => { setHelpCategory(category); setSelectedGuide(null); closeMenu(); document.getElementById("assistance")?.scrollIntoView({ behavior: "smooth" }); };
   const nav = [["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
@@ -220,7 +221,17 @@ function HomeApp() {
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lhou AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
           </div>
-          {nav.filter(([label]) => label !== "Réalisations").map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          <div className={aboutOpen ? "nav-dropdown nav-dropdown-open nav-about-dropdown" : "nav-dropdown nav-about-dropdown"}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={aboutOpen} aria-controls="about-submenu" onClick={() => { setAboutOpen(open => !open); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); }}>
+              À propos <ChevronDown size={15} className="nav-chevron" />
+            </button>
+            <div className="nav-dropdown-menu" id="about-submenu">
+              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#comment" onClick={closeMenu}>Comment ça marche</a>
+              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#clients" onClick={closeMenu}>Pour qui</a>
+              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#apropos" onClick={closeMenu}>Pourquoi nous</a>
+              <a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#avis" onClick={closeMenu}>Avis</a>
+            </div>
+          </div>
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Demander un devis <ArrowUpRight size={16} /></a>
         </nav>
       </div>
@@ -297,7 +308,7 @@ function HomeApp() {
       </section>
 
       <section className="about section-pad" id="apropos">
-        <div className="container about-grid"><div><p className="section-kicker">06 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p><div className="about-values"><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#comment">Comment ça marche</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#clients">Pour qui</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#apropos">Pourquoi nous</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#avis">Avis</a></div></div></div>
+        <div className="container about-grid"><div><p className="section-kicker">06 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p></div></div>
       </section>
 
       <section className="contact section-pad" id="contact">
