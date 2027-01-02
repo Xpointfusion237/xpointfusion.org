@@ -172,12 +172,16 @@ function HomeApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertiseOpen, setExpertiseOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [assistanceOpen, setAssistanceOpen] = useState(false);
+  const [supportModalOpen, setSupportModalOpen] = useState(false);
+  const [lhoAiOpen, setLhoAiOpen] = useState(false);
   const [helpQuery, setHelpQuery] = useState("");
   const [helpCategory, setHelpCategory] = useState("Tous");
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [activeProjectVideo, setActiveProjectVideo] = useState(null);
-  const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); };
-  const nav = [["Assistance", "#assistance"], ["Réalisations", "#realisations"], ["À propos", "#apropos"]];
+  const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); };
+  const openHelpCategory = category => { setHelpCategory(category); setSelectedGuide(null); closeMenu(); document.getElementById("assistance")?.scrollIntoView({ behavior: "smooth" }); };
+  const nav = [["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
     <header className="header">
       <div className="container nav-wrap">
@@ -203,6 +207,20 @@ function HomeApp() {
                 <span><strong>{name}</strong><small>{tag} · {text}</small></span>
                 <ArrowUpRight size={14} className="solution-nav-arrow" />
               </a>)}
+            </div>
+          </div>
+          <div className={assistanceOpen ? "nav-dropdown nav-dropdown-open nav-assistance-dropdown" : "nav-dropdown nav-assistance-dropdown"}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={assistanceOpen} aria-controls="assistance-submenu" onClick={() => { setAssistanceOpen(open => !open); setExpertiseOpen(false); setSolutionsOpen(false); }}>
+              Assistance <ChevronDown size={15} className="nav-chevron" />
+            </button>
+            <div className="nav-dropdown-menu assistance-submenu" id="assistance-submenu">
+              <a className="assistance-nav-item" href="#assistance" onClick={() => openHelpCategory("Tous")}><span className="assistance-nav-icon"><BookOpen size={18} /></span><span><strong>Centre d’aide</strong><small>Tous les guides et solutions pratiques</small></span><ArrowUpRight size={14} /></a>
+              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Informatique")}><span className="assistance-nav-icon"><Monitor size={18} /></span><span><strong>Informatique</strong><small>Windows, ordinateurs et logiciels</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Téléphonie")}><span className="assistance-nav-icon"><Smartphone size={18} /></span><span><strong>Téléphonie</strong><small>Android et iPhone</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Réseaux")}><span className="assistance-nav-icon"><Wifi size={18} /></span><span><strong>Réseaux & Internet</strong><small>Wi-Fi, routeurs et connexion</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Cybersécurité")}><span className="assistance-nav-icon"><ShieldCheck size={18} /></span><span><strong>Sécurité</strong><small>Comptes et bonnes pratiques</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setSupportModalOpen(true); }}><span className="assistance-nav-icon"><LifeBuoy size={18} /></span><span><strong>Contacter le support</strong><small>Coordonnées et contact direct</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lho AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
           </div>
           {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
@@ -285,6 +303,27 @@ function HomeApp() {
         </div>
       </section>
 
+      {supportModalOpen && <div className="support-contact-modal" role="dialog" aria-modal="true" aria-labelledby="support-modal-title" onClick={() => setSupportModalOpen(false)}>
+        <div className="support-contact-content" onClick={event => event.stopPropagation()}>
+          <button type="button" className="support-modal-close" onClick={() => setSupportModalOpen(false)} aria-label="Fermer">×</button>
+          <span className="support-modal-icon"><LifeBuoy size={26} /></span>
+          <p className="section-kicker">ASSISTANCE XPOINTFUSION</p>
+          <h3 id="support-modal-title">Contacter le support</h3>
+          <p>Décrivez votre difficulté par e-mail. Précisez votre appareil, le problème rencontré et les manipulations déjà effectuées.</p>
+          <a className="btn btn-gold" href="mailto:xpointfusion.lhd@gmail.com?subject=Demande%20d%E2%80%99assistance%20XPointFusion"><Mail size={17} /> xpointfusion.lhd@gmail.com</a>
+          <span className="support-modal-location"><MapPin size={16} /> Côte d’Ivoire</span>
+        </div>
+      </div>}
+      {lhoAiOpen && <div className="support-contact-modal" role="dialog" aria-modal="true" aria-labelledby="lho-ai-title" onClick={() => setLhoAiOpen(false)}>
+        <div className="support-contact-content lho-ai-modal" onClick={event => event.stopPropagation()}>
+          <button type="button" className="support-modal-close" onClick={() => setLhoAiOpen(false)} aria-label="Fermer">×</button>
+          <span className="support-modal-icon lho-ai-modal-icon"><Globe2 size={26} /></span>
+          <p className="section-kicker">ASSISTANT NUMÉRIQUE</p>
+          <h3 id="lho-ai-title">Lho AI</h3>
+          <p>L’interface de conversation est prête à être intégrée, mais le moteur IA n’est pas encore connecté à ce site. Aucun message ne sera envoyé tant que cette connexion n’est pas configurée.</p>
+          <div className="lho-ai-connection-note"><span /> Connexion IA à configurer</div>
+        </div>
+      </div>}
       <section className="projects section-pad" id="realisations">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">05 — PROJETS</p><h2>Des idées en<br /><em>construction.</em></h2></div><p>Quelques initiatives de notre univers. Chaque projet évolue selon ses objectifs et son calendrier.</p></div>
