@@ -1205,3 +1205,43 @@ img,video,svg{max-width:100%}
 .help-page-content{padding-top:28px}
 .help-page-content .section-heading{margin-bottom:34px}
 @media(max-width:700px){.help-page .nav-wrap{min-height:74px}.help-page-nav{gap:12px}.help-page-breadcrumb{padding-top:20px}.help-page-content{padding-top:20px}}
+
+
+/* Pages éditoriales À propos */
+.about-info-page{min-height:100vh;background:var(--paper,#fbfaf7)}
+.about-info-page .nav-wrap{min-height:88px}
+.about-info-page .help-page-breadcrumb{padding-top:27px}
+.about-info-hero{padding:76px 0 68px;background:linear-gradient(115deg,#f4f0e7 0%,#fbfaf7 58%,#eee8dc 100%);border-bottom:1px solid #e9e3d8}
+.about-info-hero .section-kicker{margin-bottom:20px}
+.about-info-hero h1{max-width:850px;margin:0;color:#22272b;font:700 clamp(38px,6vw,68px)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
+.about-info-lead{max-width:690px;margin:22px 0 0;color:#696b6b;font-size:clamp(16px,2vw,20px);line-height:1.7}
+.about-info-content{padding-top:65px}
+.about-info-intro{max-width:800px;margin:0 0 35px;color:#45494b;font-size:17px;line-height:1.85}
+.about-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.about-info-card{min-height:190px;padding:27px;border:1px solid #e7e1d6;background:#fff}
+.about-info-card>span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#f4efe5;color:#9b783d;font:700 12px Manrope,sans-serif}
+.about-info-card h2{margin:19px 0 9px;color:#25292c;font:700 19px Manrope,sans-serif}
+.about-info-card p{margin:0;color:#707477;font-size:14px;line-height:1.75}
+.about-info-note{margin-top:24px;padding:21px 24px;border-left:3px solid #b18b4b;background:#f2eee6}
+.about-info-note strong{color:#35383a;font:700 14px Manrope,sans-serif}
+.about-info-note p{margin:7px 0 0;color:#686b6c;font-size:13px;line-height:1.7}
+.about-info-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:55px;padding:35px;background:#22272b;color:#fff}
+.about-info-cta .section-kicker{color:#d6b77f}
+.about-info-cta h2{margin:9px 0;color:#fff;font:700 clamp(23px,3vw,32px) Manrope,sans-serif}
+.about-info-cta p:not(.section-kicker){max-width:680px;margin:0;color:#d1d1ce;font-size:13px;line-height:1.7}
+.about-info-cta .btn{flex:0 0 auto}
+.about-info-pagination{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.about-info-pagination a{padding:10px 14px;border:1px solid #e3ddd2;color:#68645c;text-decoration:none;font-size:12px}
+.about-info-pagination a.active,.about-info-pagination a:hover{border-color:#b18b4b;background:#f5f0e6;color:#72572d}
+@media(max-width:700px){
+ .about-info-page .nav-wrap{min-height:74px}
+ .about-info-page .help-page-breadcrumb{padding-top:20px}
+ .about-info-hero{padding:53px 0 45px}
+ .about-info-content{padding-top:39px}
+ .about-info-intro{font-size:15px}
+ .about-info-grid{grid-template-columns:1fr;gap:11px}
+ .about-info-card{min-height:0;padding:22px}
+ .about-info-cta{align-items:flex-start;flex-direction:column;margin-top:35px;padding:25px 21px}
+ .about-info-pagination{gap:7px}
+ .about-info-pagination a{padding:9px 10px;font-size:11px}
+}
