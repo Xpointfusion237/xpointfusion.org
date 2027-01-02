@@ -1245,3 +1245,92 @@ img,video,svg{max-width:100%}
  .about-info-pagination{gap:7px}
  .about-info-pagination a{padding:9px 10px;font-size:11px}
 }
+
+/* Optimisation mobile finale — navigation, lisibilité et zones tactiles */
+html{scroll-padding-top:88px}
+body{overflow-x:hidden}
+img,video,svg{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+  .nav-wrap{position:relative}
+  .header{height:76px}
+  .brand-logo{height:50px!important;max-width:min(250px,calc(100vw - 105px))!important;object-fit:contain}
+  .menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px}
+  .nav{
+    top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 76px);
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+    padding:12px 18px max(20px,env(safe-area-inset-bottom));
+    border:1px solid #e8e3d9;border-top:0;border-radius:0 0 12px 12px;
+    box-shadow:0 16px 32px rgba(23,25,28,.13);
+  }
+  .nav>a:not(.nav-contact),.nav-dropdown-trigger{min-height:48px}
+  .nav-dropdown-menu{max-height:none}
+  .nav-contact{min-height:48px}
+  .hero-grid{min-width:0}
+  .hero-showcase,.hero-video-frame{min-width:0}
+  .section-heading{align-items:flex-start}
+  .service-card,.solution-card,.project-video-card,.help-card{min-width:0}
+  .contact-panel{min-width:0}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:80px}
+  .container{width:calc(100% - 32px)}
+  .header{height:70px}
+  .brand-logo{height:45px!important;max-width:min(220px,calc(100vw - 96px))!important}
+  .nav{max-height:calc(100dvh - 70px);padding:10px 16px max(18px,env(safe-area-inset-bottom))}
+  .nav>a:not(.nav-contact){padding:12px 2px;font-size:14px}
+  .nav-dropdown-trigger{padding:12px 2px;font-size:14px}
+  .nav-dropdown-menu a{min-height:42px;display:flex;align-items:center}
+  .hero{padding-top:42px;padding-bottom:18px}
+  .hero>.hero-grid{min-height:0;padding-top:0;padding-bottom:20px;gap:28px}
+  .hero-copy h1{font-size:clamp(37px,10vw,48px);line-height:1.08;letter-spacing:-2px}
+  .hero-lead{font-size:14px;line-height:1.75}
+  .hero-actions{gap:14px}
+  .hero-actions .btn{width:100%;min-height:48px;padding:13px 15px}
+  .hero-actions .text-link{min-height:42px}
+  .hero-note{font-size:10px;line-height:1.6;margin-top:25px}
+  .hero-showcase{aspect-ratio:4/3;min-height:230px;max-height:340px}
+  .hero-video-label{left:18px;right:18px;bottom:40px}
+  .hero-video-label strong{font-size:clamp(19px,5vw,25px)}
+  .hero-video-label p{font-size:11px}
+  .hero-video-count{right:16px;top:15px}
+  .hero-bottom{gap:9px;font-size:8px;letter-spacing:.35px}
+  .section-pad{padding:54px 0}
+  .section-kicker{font-size:9px;letter-spacing:1.5px;margin-bottom:18px}
+  .section-heading h2,.intro h2,.about h2,.contact h2{font-size:clamp(29px,8vw,36px);letter-spacing:-1.3px}
+  .section-heading{margin-bottom:24px}
+  .section-heading>p{font-size:12px;line-height:1.7}
+  .intro-grid,.about-grid{gap:8px}
+  .intro-text,.about-text{font-size:14px;line-height:1.8}
+  .service-card{padding:20px!important}
+  .service-card h3{font-size:17px}
+  .service-card>p{font-size:12px;line-height:1.75}
+  .solution-card{padding:20px}
+  .solution-card h3{font-size:21px}
+  .project-video-preview{height:auto;aspect-ratio:16/10}
+  .project-video-info{padding:18px}
+  .project-video-info>span{min-height:0;font-size:12px}
+  .project-watch{min-height:40px}
+  .about-values span{font-size:10px}
+  .contact-panel{padding:28px 20px}
+  .contact-actions{gap:14px}
+  .contact-actions .btn{min-height:48px}
+  .contact-email,.contact-location{overflow-wrap:anywhere;line-height:1.6}
+  .footer{padding-top:30px}
+  .footer-main{gap:20px}
+  .footer-links{gap:14px 12px;font-size:11px}
+  .footer-links a{min-height:30px;display:flex;align-items:center}
+  .footer-bottom{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .lho-floating-button{right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:44px}
+  .lho-ai-bubble{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .container{width:calc(100% - 26px)}
+  .hero-copy h1{font-size:36px}
+  .hero-video-label{left:14px;right:14px}
+  .hero-video-label p{max-width:90%}
+  .footer-links{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-video-card:hover,.btn:hover{transform:none}
+}
