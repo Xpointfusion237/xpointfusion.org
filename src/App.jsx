@@ -220,7 +220,7 @@ function HomeApp() {
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lhou AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
           </div>
-          {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          {nav.filter(([label]) => label !== "Réalisations").map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Demander un devis <ArrowUpRight size={16} /></a>
         </nav>
       </div>
