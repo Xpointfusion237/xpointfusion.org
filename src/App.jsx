@@ -315,14 +315,14 @@ function ExpertisePage({ service }) {
       <section className="expertise-hero">
         <div className="container">
           <a className="expertise-back" href="/#expertises">← Retour à toutes les expertises</a>
-          <div className="expertise-detail-grid">
+          <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
             <div>
               <p className="section-kicker">NOS EXPERTISES · {service.number}</p>
               <h1>{service.title}</h1>
               <p className="expertise-intro">{detail.intro}</p>
               <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
             </div>
-            <div className={`expertise-detail-visual ${service.id === "expertise-developpement" ? "has-development-image" : ""}`} role="img" aria-label={service.id === "expertise-developpement" ? "Illustration du développement logiciel et de l’innovation numérique" : undefined}>{service.id !== "expertise-developpement" && <Icon size={76} strokeWidth={1.2} />}<span>{service.number}</span></div>
+            {service.id !== "expertise-developpement" && <div className="expertise-detail-visual" role="img"><Icon size={76} strokeWidth={1.2} /><span>{service.number}</span></div>}
           </div>
         </div>
       </section>
