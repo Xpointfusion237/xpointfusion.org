@@ -234,7 +234,7 @@ img,video,svg{max-width:100%}
 .nav-chevron{transition:transform .2s ease}
 .nav-dropdown-open .nav-chevron{transform:rotate(180deg)}
 .nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 16px);left:-18px;z-index:40;min-width:255px;padding:8px;background:#fff;border:1px solid #e7e2d8;box-shadow:0 14px 32px rgba(23,25,28,.12);border-radius:4px}
-.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown-open .nav-dropdown-menu{display:grid}
+.nav-dropdown-open .nav-dropdown-menu{display:grid}
 .nav-dropdown-menu a{padding:12px 13px;font-size:12px;font-weight:600;color:#565a5d;border-radius:3px;line-height:1.4}
 .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#f5f2eb;color:#8b6b34;outline:none}
 .nav-dropdown-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
