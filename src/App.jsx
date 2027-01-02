@@ -312,7 +312,7 @@ function ExpertisePage({ service }) {
       </div>
     </header>
     <main>
-      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : ""}`}>
+      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : service.id === "expertise-cybersecurite" ? "has-cyber-hero-section" : service.id === "expertise-reseaux" ? "has-network-hero-section" : ""}`}>
         {service.id === "expertise-cybersecurite" && <div className="expertise-cyber-overlay" aria-hidden="true" />}
         <div className="container">
           <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
