@@ -221,7 +221,7 @@ function HomeApp() {
               <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Réseaux")}><span className="assistance-nav-icon"><Wifi size={18} /></span><span><strong>Réseaux & Internet</strong><small>Wi-Fi, routeurs et connexion</small></span><ArrowUpRight size={14} /></button>
               <button className="assistance-nav-item" type="button" onClick={() => openHelpCategory("Cybersécurité")}><span className="assistance-nav-icon"><ShieldCheck size={18} /></span><span><strong>Sécurité</strong><small>Comptes et bonnes pratiques</small></span><ArrowUpRight size={14} /></button>
               <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setSupportModalOpen(true); }}><span className="assistance-nav-icon"><LifeBuoy size={18} /></span><span><strong>Contacter le support</strong><small>Coordonnées et contact direct</small></span><ArrowUpRight size={14} /></button>
-              <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lho AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
+              <button className="assistance-nav-item" type="button" onClick={() => { closeMenu(); setLhoAiOpen(true); }}><span className="assistance-nav-icon lho-ai-nav-icon"><Globe2 size={18} /></span><span><strong>Lhou AI</strong><small>Ouvrir une conversation avec l’assistant</small></span><ArrowUpRight size={14} /></button>
             </div>
           </div>
           {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
