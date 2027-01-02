@@ -1109,3 +1109,35 @@ img,video,svg{max-width:100%}
   .lho-floating-button span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.lho-floating-button{transition:none}}
+
+
+/* Catégories du Centre d'aide : affichées dans la page, pas dans le menu */
+.help-category-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:26px 0 30px;
+}
+.help-category-card{
+  display:flex;align-items:center;gap:13px;min-width:0;min-height:112px;padding:17px 15px;
+  border:1px solid #e4e1d9;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.help-category-card:hover,.help-category-card.active{
+  border-color:#b9975b;transform:translateY(-2px);box-shadow:0 8px 22px rgba(35,31,23,.06);
+}
+.help-category-icon{
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;
+  background:#f5f1e8;color:#9b783d;border-radius:10px;
+}
+.help-category-copy{display:grid;gap:6px;min-width:0}
+.help-category-copy strong{font:700 14px Manrope,sans-serif;color:#25282b}
+.help-category-copy small{font-size:11px;line-height:1.45;color:#777b7d}
+.help-category-arrow{flex:0 0 auto;margin-left:auto;color:#a17a39}
+.help-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.help-results-heading>strong{font:700 15px Manrope,sans-serif;color:#292c2e}
+.help-all-link{border:0;background:transparent;color:#92703a;font:600 11px "DM Sans",sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:1000px){.help-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .help-category-grid{grid-template-columns:1fr;gap:9px;margin:20px 0 24px}
+  .help-category-card{min-height:86px;padding:13px}
+  .help-category-copy strong{font-size:13px}
+  .help-results-heading{align-items:flex-start;flex-direction:column}
+}
