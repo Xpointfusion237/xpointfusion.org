@@ -12,7 +12,8 @@ const services = [
   { id: "expertise-reseaux", icon: Network, number: "03", title: "Réseaux & Télécommunications", text: "Conception, installation et maintenance de réseaux informatiques, infrastructures et solutions télécoms." },
   { id: "expertise-energie", icon: Zap, number: "04", title: "Énergie & Électricité", text: "Installations électriques de bâtiment, solutions solaires photovoltaïques et systèmes d'alimentation de secours." },
   { id: "expertise-maintenance", icon: Wrench, number: "05", title: "Maintenance & Assistance informatique", text: "Diagnostic, entretien et réparation des équipements, installation de logiciels et assistance technique." },
-  { id: "expertise-formation", icon: GraduationCap, number: "06", title: "Formation & Conseil numérique", text: "Formation aux outils informatiques, sensibilisation à la cybersécurité et accompagnement à la transformation numérique." }
+  { id: "expertise-deblocage", icon: Smartphone, number: "06", title: "Déblocage, dépannage & reprogrammation", text: "Prise en charge des téléphones et ordinateurs bloqués, lents ou défaillants, avec attention portée à la sécurité et à la préservation des données." },
+  { id: "expertise-formation", icon: GraduationCap, number: "07", title: "Formation & Conseil numérique", text: "Formation aux outils informatiques, sensibilisation à la cybersécurité et accompagnement à la transformation numérique." }
 ];
 
 const expertiseDetails = {
@@ -54,6 +55,12 @@ const expertiseDetails = {
     intro: "Nous assurons le diagnostic, l'entretien et le dépannage des équipements informatiques et téléphoniques.",
     offers: ["Diagnostic matériel et logiciel", "Maintenance et optimisation des ordinateurs", "Installation et configuration de logiciels", "Dépannage et assistance aux utilisateurs"],
     outcome: "Des équipements entretenus, des incidents mieux maîtrisés et moins d'interruptions."
+  },
+  "expertise-deblocage": {
+    slug: "deblocage-depannage-reprogrammation",
+    intro: "Un téléphone ou un ordinateur bloqué, lent ou défaillant peut rapidement perturber votre quotidien. Nous réalisons un diagnostic, identifions l’origine du problème et intervenons avec méthode, en privilégiant les procédures autorisées et la protection de vos données.",
+    offers: ["Déblocage de téléphones : réseau, code ou compte, avec vérification des droits et recours aux procédures officielles", "Reprogrammation, mise à jour et réinstallation de systèmes adaptés à l’appareil", "Dépannage matériel et logiciel sur PC, ordinateurs portables et téléphones mobiles", "Récupération et sauvegarde des données lorsque l’état de l’appareil le permet", "Diagnostic préalable et explication des risques avant toute opération pouvant effacer des données"],
+    outcome: "Des appareils remis en service dans la mesure du possible, avec une intervention expliquée et une attention particulière portée à l’intégrité de vos données."
   },
   "expertise-formation": {
     slug: "formation-conseil-numerique",
