@@ -297,7 +297,7 @@ function HomeApp() {
       </section>
 
       <section className="about section-pad" id="apropos">
-        <div className="container about-grid"><div><p className="section-kicker">06 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p><div className="about-values"><span>Écoute</span><span>Rigueur</span><span>Créativité</span><span>Engagement</span></div></div></div>
+        <div className="container about-grid"><div><p className="section-kicker">06 — À PROPOS</p><h2>Une vision locale.<br /><em>Une ambition ouverte.</em></h2></div><div><p className="about-text">Nous croyons à une technologie accessible, utile et conçue pour répondre aux réalités du terrain. Depuis la Côte d’Ivoire, XPointFusion développe une vision tournée vers la collaboration, la fiabilité et l’innovation.</p><div className="about-values"><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#comment">Comment ça marche</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#clients">Pour qui</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#apropos">Pourquoi nous</a><a href="https://xpointfusion.xpointfusion-lhd.workers.dev/#avis">Avis</a></div></div></div>
       </section>
 
       <section className="contact section-pad" id="contact">
