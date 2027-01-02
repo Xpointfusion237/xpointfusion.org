@@ -312,12 +312,10 @@ function ExpertisePage({ service }) {
       </div>
     </header>
     <main>
-      <section className="expertise-hero">
+      <section className={`expertise-hero ${service.id === "expertise-developpement" ? "has-development-hero-section" : ""}`}>
         <div className="container">
-          <a className="expertise-back" href="/#expertises">← Retour à toutes les expertises</a>
           <div className={`expertise-detail-grid ${service.id === "expertise-developpement" ? "has-development-hero" : ""}`}>
             <div>
-              <p className="section-kicker">NOS EXPERTISES · {service.number}</p>
               <h1>{service.title}</h1>
               <p className="expertise-intro">{detail.intro}</p>
               <a className="btn btn-dark" href="/#contact">Discuter de votre besoin <ArrowRight size={17} /></a>
