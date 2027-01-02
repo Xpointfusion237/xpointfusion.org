@@ -189,17 +189,28 @@ function HomeApp() {
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [activeProjectVideo, setActiveProjectVideo] = useState(null);
   const closeMenu = () => { setMenuOpen(false); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); setAboutOpen(false); };
+  const toggleDropdown = name => {
+    const nextOpen = !({ expertise: expertiseOpen, solutions: solutionsOpen, assistance: assistanceOpen, about: aboutOpen }[name]);
+    setExpertiseOpen(name === "expertise" && nextOpen);
+    setSolutionsOpen(name === "solutions" && nextOpen);
+    setAssistanceOpen(name === "assistance" && nextOpen);
+    setAboutOpen(name === "about" && nextOpen);
+  };
+  const toggleMobileMenu = () => {
+    if (menuOpen) closeMenu();
+    else setMenuOpen(true);
+  };
   const openHelpCategory = category => { setHelpCategory(category); setSelectedGuide(null); closeMenu(); document.getElementById("assistance")?.scrollIntoView({ behavior: "smooth" }); };
   const nav = [["Réalisations", "#realisations"], ["À propos", "#apropos"]];
   return <div>
     <header className="header">
       <div className="container nav-wrap">
         <Brand />
-        <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"}>
+        <button type="button" className="menu-toggle" onClick={toggleMobileMenu} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}>{menuOpen ? <X /> : <Menu />}</button>
+        <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"} onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
           <a className="nav-home" href="/#accueil" onClick={closeMenu}>Accueil</a>
           <div className={expertiseOpen ? "nav-dropdown nav-dropdown-open" : "nav-dropdown"}>
-            <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => { setExpertiseOpen(open => !open); setSolutionsOpen(false); }}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={expertiseOpen} aria-controls="expertises-submenu" onClick={() => toggleDropdown("expertise")}>
               Expertises <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="expertises-submenu">
@@ -207,7 +218,7 @@ function HomeApp() {
             </div>
           </div>
           <div className={solutionsOpen ? "nav-dropdown nav-dropdown-open nav-solutions-dropdown" : "nav-dropdown nav-solutions-dropdown"}>
-            <button type="button" className="nav-dropdown-trigger" aria-expanded={solutionsOpen} aria-controls="solutions-submenu" onClick={() => { setSolutionsOpen(open => !open); setExpertiseOpen(false); }}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={solutionsOpen} aria-controls="solutions-submenu" onClick={() => toggleDropdown("solutions")}>
               Solutions <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu solutions-submenu" id="solutions-submenu">
@@ -219,7 +230,7 @@ function HomeApp() {
             </div>
           </div>
           <div className={assistanceOpen ? "nav-dropdown nav-dropdown-open nav-assistance-dropdown" : "nav-dropdown nav-assistance-dropdown"}>
-            <button type="button" className="nav-dropdown-trigger" aria-expanded={assistanceOpen} aria-controls="assistance-submenu" onClick={() => { setAssistanceOpen(open => !open); setExpertiseOpen(false); setSolutionsOpen(false); }}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={assistanceOpen} aria-controls="assistance-submenu" onClick={() => toggleDropdown("assistance")}>
               Assistance <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu assistance-submenu" id="assistance-submenu">
@@ -229,7 +240,7 @@ function HomeApp() {
             </div>
           </div>
           <div className={aboutOpen ? "nav-dropdown nav-dropdown-open nav-about-dropdown" : "nav-dropdown nav-about-dropdown"}>
-            <button type="button" className="nav-dropdown-trigger" aria-expanded={aboutOpen} aria-controls="about-submenu" onClick={() => { setAboutOpen(open => !open); setExpertiseOpen(false); setSolutionsOpen(false); setAssistanceOpen(false); }}>
+            <button type="button" className="nav-dropdown-trigger" aria-expanded={aboutOpen} aria-controls="about-submenu" onClick={() => toggleDropdown("about")}>
               À propos <ChevronDown size={15} className="nav-chevron" />
             </button>
             <div className="nav-dropdown-menu" id="about-submenu">
