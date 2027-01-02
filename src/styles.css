@@ -316,3 +316,45 @@ img,video,svg{max-width:100%}
   box-shadow:none;
 }
 .expertise-detail-visual.has-development-image>span{display:none}
+
+
+/* Hero développement : image sur tout le cadre avec contenu superposé */
+.expertise-detail-grid.has-development-hero{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-height:clamp(440px,62vw,620px);
+  width:100%;
+  overflow:hidden;
+  padding:clamp(30px,6vw,76px);
+  background-color:#101820;
+  background-image:
+    linear-gradient(90deg,rgba(8,15,22,.88) 0%,rgba(8,15,22,.66) 48%,rgba(8,15,22,.16) 100%),
+    url("/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+.expertise-detail-grid.has-development-hero>div:first-child{
+  position:relative;
+  z-index:1;
+  width:min(100%,700px);
+}
+.expertise-detail-grid.has-development-hero .section-kicker{color:#f0c878}
+.expertise-detail-grid.has-development-hero h1{color:#fff;max-width:680px}
+.expertise-detail-grid.has-development-hero .expertise-intro{color:rgba(255,255,255,.88);max-width:640px}
+.expertise-detail-grid.has-development-hero .btn-dark{background:#fff;color:#151515}
+.expertise-detail-grid.has-development-hero .btn-dark:hover{background:#e8c477;color:#151515}
+@media(max-width:700px){
+  .expertise-detail-grid.has-development-hero{
+    min-height:560px;
+    padding:28px 22px;
+    background-image:
+      linear-gradient(180deg,rgba(8,15,22,.78) 0%,rgba(8,15,22,.70) 55%,rgba(8,15,22,.34) 100%),
+      url("/hero_dev/D%C3%A9veloppement%20logiciel%20et%20innovation%20num%C3%A9rique_pour%20le%20hero.png");
+    background-position:center;
+  }
+  .expertise-detail-grid.has-development-hero h1{font-size:clamp(36px,10vw,52px)}
+  .expertise-detail-grid.has-development-hero .expertise-intro{font-size:14px;line-height:1.75}
+}
