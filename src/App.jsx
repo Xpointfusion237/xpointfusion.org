@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LhoAI from "./LhoAI.jsx";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ShieldCheck, Code2, Network,
   Zap, Smartphone, Globe2, Mail, MapPin, Search, LifeBuoy, BookOpen,
@@ -314,16 +315,7 @@ function HomeApp() {
           <span className="support-modal-location"><MapPin size={16} /> Côte d’Ivoire</span>
         </div>
       </div>}
-      {lhoAiOpen && <div className="support-contact-modal" role="dialog" aria-modal="true" aria-labelledby="lho-ai-title" onClick={() => setLhoAiOpen(false)}>
-        <div className="support-contact-content lho-ai-modal" onClick={event => event.stopPropagation()}>
-          <button type="button" className="support-modal-close" onClick={() => setLhoAiOpen(false)} aria-label="Fermer">×</button>
-          <span className="support-modal-icon lho-ai-modal-icon"><Globe2 size={26} /></span>
-          <p className="section-kicker">ASSISTANT NUMÉRIQUE</p>
-          <h3 id="lho-ai-title">Lho AI</h3>
-          <p>L’interface de conversation est prête à être intégrée, mais le moteur IA n’est pas encore connecté à ce site. Aucun message ne sera envoyé tant que cette connexion n’est pas configurée.</p>
-          <div className="lho-ai-connection-note"><span /> Connexion IA à configurer</div>
-        </div>
-      </div>}
+      {lhoAiOpen && <LhoAI onClose={() => setLhoAiOpen(false)} />}
       <section className="projects section-pad" id="realisations">
         <div className="container">
           <div className="section-heading"><div><p className="section-kicker">05 — PROJETS</p><h2>Des idées en<br /><em>construction.</em></h2></div><p>Quelques initiatives de notre univers. Chaque projet évolue selon ses objectifs et son calendrier.</p></div>
